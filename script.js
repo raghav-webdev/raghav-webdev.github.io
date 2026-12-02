@@ -509,19 +509,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const briefForm = document.getElementById('briefForm');
   const statusMsg = document.getElementById('formStatusMsg');
   const readyPill = document.getElementById('readyPill');
-
-  if (briefForm) {
-    briefForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      briefState.status = 'Brief Dispatched ✓';
-      renderBrief();
-
-      if (readyPill) readyPill.textContent = '• BRIEF TRANSMITTED';
-      if (statusMsg) {
-        statusMsg.textContent = `Thanks ${briefState.client}! Your ${briefState.type} brief is ready—expect a reply within 12 hours.`;
-      }
-    });
-  }
+  
 });
 
 
