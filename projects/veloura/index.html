@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELOURA — Volume 04 · Luxury Editorial Storefront</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Film Grain & Magnetic Cursor -->
+  <div class="film-grain"></div>
+  <div class="editorial-cursor" id="editorialCursor"><span id="cursorLabel">DISCOVER</span></div>
+
+  <!-- Silk Curtain Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-brand">VELOURA</div>
+    <div class="preloader-sub">VOLUME 04 · PARIS · MILAN · NEW YORK</div>
+    <div class="preloader-line"></div>
+  </div>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <span>THE WINTER EDIT · PRIVATE ACCESS · COMPLIMENTARY COURIER DELIVERY WORLDWIDE</span>
+    <button class="sound-toggle" id="soundToggle" aria-label="Toggle Atelier Soundscape">
+      <span class="eq-bars"><i></i><i></i><i></i></span>
+      <span id="soundLabel">ATELIER SOUND: OFF</span>
+    </button>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="navbar">
+    <nav class="nav-links">
+      <a href="#collections">THE COLLECTION</a>
+      <a href="#materials">TEXTILES</a>
+      <a href="#editorial">EDITORIAL</a>
+      <a href="#atelier">THE ATELIER</a>
+    </nav>
+
+    <a href="#" class="brand-logo">VELOURA</a>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="searchBtn">SEARCH</button>
+      <button class="icon-btn" id="salonBtn">SALON BOOKING</button>
+      <button class="icon-btn" id="bagBtn">BAG (<span id="bagCount">00</span>)</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-vertical-tag">COLLECTION AUTUMN / WINTER 2026</div>
+    <div class="hero-content reveal">
+      <span class="eyebrow">VOLUME 04 / THE UNTOLD ESSENCE</span>
+      <h1>A STUDY IN TEXTURE, SILHOUETTE, AND TIMELESS PROPORTION.</h1>
+      <div class="hero-cta">
+        <a href="#collections" class="btn-dark">EXPLORE THE CAMPAIGN</a>
+        <button class="btn-link" id="openFilmBtn">VIEW 35MM FILM →</button>
+      </div>
+    </div>
+    <div class="hero-image reveal">
+      <img id="heroParallaxImg"
+        src="https://media.istockphoto.com/id/1296111532/photo/portrait-of-a-young-beautiful-bride-in-full-growth-girl-posing-in-a-room-near-the-window.jpg?s=170667a&w=0&k=20&c=fNd02PxEnmvh8uCGIeM2siYgSMlplYXm0TiQBCGhJ0w="
+        alt="Veloura Editorial Model" data-label="THE CAMPAIGN">
+      <div class="hero-caption-tag">PLATE 01 — MILAN SALON ARCHIVE</div>
+    </div>
+  </section>
+
+  <!-- Section 01: Asymmetrical Bento Lookbook -->
+  <section class="section-container" id="collections">
+    <div class="section-header reveal">
+      <h2><span class="num">01 /</span> THE CURATED SELECTIONS · ASYMMETRICAL BENTO LOOKBOOK</h2>
+      <p>An intentional dialogue between form and luxury.</p>
+    </div>
+
+    <div class="bento-grid">
+      <!-- Card 1 (Tall Left) -->
+      <article class="bento-card tall reveal" data-product="The Draped Silk Gown">
+        <div class="img-wrap">
+          <img src="https://www.mytheresa.com/media/1094/1238/100/27/P01039251_d1.jpg" alt="The Draped Silk Gown"
+            data-label="SILK GOWN">
+        </div>
+        <div class="card-info">
+          <span class="meta">01 / READY-TO-WEAR</span>
+          <h3>The Draped Silk Gown — $1,250</h3>
+          <button class="discover-btn" data-item="The Draped Silk Gown">+ DISCOVER DETAIL</button>
+        </div>
+      </article>
+
+      <!-- Card 2 (Center Top) -->
+      <article class="bento-card reveal" data-product="Sculptural Molten Collar">
+        <div class="img-wrap">
+          <img
+            src="https://tse1.explicit.bing.net/th/id/OIP.LH6vpTclcEIdNJkYCE1_vQHaHa?r=0&w=550&h=550&rs=1&pid=ImgDetMain&o=7&rm=3"
+            alt="Sculptural Molten Collar" data-label="FINE JEWELRY">
+        </div>
+        <div class="card-info">
+          <span class="meta">02 / FINE JEWELRY</span>
+          <h3>Sculptural Molten Collar — $680</h3>
+          <button class="discover-btn" data-item="Sculptural Molten Collar">+ DISCOVER DETAIL</button>
+        </div>
+      </article>
+
+      <!-- Card 3 (Tall Right) -->
+      <article class="bento-card tall reveal" data-product="The Atelier Tote">
+        <div class="img-wrap">
+          <img
+            src="https://us.atpatelier.com/cdn/shop/files/Treviso_Black_Nappa_Large_Tote_Bag_Fall_2024_ATP_Atelier_Inside.jpg?v=1719926931&width=1500"
+            alt="The Atelier Tote" data-label="ATELIER TOTE">
+        </div>
+        <div class="card-info">
+          <span class="meta">04 / ACCESSORIES</span>
+          <h3>The Atelier Tote — $1,950</h3>
+          <button class="discover-btn" data-item="The Atelier Tote">+ DISCOVER DETAIL</button>
+        </div>
+      </article>
+
+      <!-- Card 4 (Center Bottom) -->
+      <article class="bento-card reveal" data-product="Alabaster Vessel">
+        <div class="img-wrap">
+          <img src="https://i.etsystatic.com/36587005/r/il/a6603e/7179165387/il_600x600.7179165387_90j4.jpg"
+            alt="Alabaster Vessel" data-label="ATELIER HOME">
+        </div>
+        <div class="card-info">
+          <span class="meta">03 / ATELIER HOME</span>
+          <h3>Alabaster Vessel & Pedestal — $540</h3>
+          <button class="discover-btn" data-item="Alabaster Vessel">+ DISCOVER DETAIL</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Section 01B: Tactile Material Archive -->
+  <section class="material-archive" id="materials">
+    <div class="section-header reveal">
+      <h2><span class="num">01B /</span> THE MATERIAL ARCHIVE · PROVENANCE & WEAVE</h2>
+      <p>Inspect the raw origins behind Volume 04.</p>
+    </div>
+
+    <div class="material-grid reveal">
+      <div>
+        <span class="eyebrow">SELECT ARCHIVAL SWATCH</span>
+        <p class="material-intro">
+          Every garment and object is traceable to family-owned European mills and quarries. Select a material swatch to
+          inspect its microscopic weave, weight, and GPS provenance.
+        </p>
+        <div class="swatch-tabs">
+          <button class="swatch-btn active" data-mat="silk">
+            <span class="sw-code">MAT-01 · LAKE COMO</span>
+            <span class="sw-title">28-Momme Mulberry Silk</span>
+          </button>
+          <button class="swatch-btn" data-mat="wool">
+            <span class="sw-code">MAT-02 · BIELLA</span>
+            <span class="sw-title">Double-Faced Virgin Wool</span>
+          </button>
+          <button class="swatch-btn" data-mat="gold">
+            <span class="sw-code">MAT-03 · AREZZO</span>
+            <span class="sw-title">Lost-Wax 18k Vermeil</span>
+          </button>
+          <button class="swatch-btn" data-mat="stone">
+            <span class="sw-code">MAT-04 · VOLTERRA</span>
+            <span class="sw-title">Hand-Turned Alabaster</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="material-stage" id="materialStage">
+        <div class="macro-lens">
+          <img id="matImg" src="https://www.mytheresa.com/media/1094/1238/100/27/P01039251_d1.jpg" alt="Material Macro"
+            data-label="MACRO LENS">
+        </div>
+        <div class="material-specs">
+          <span class="coords" id="matCoords">45.8081° N, 9.0852° E · COMO, ITALY</span>
+          <h3 id="matTitle">28-Momme Mulberry Silk</h3>
+          <p id="matDesc">Woven on shuttle looms in Como for fluid liquid drape and luminous matte depth. Biodegradable,
+            unbleached, and dyed with botanical mineral pigments.</p>
+          <div class="spec-pills" id="matPills">
+            <span>WEIGHT: 120 GSM</span>
+            <span>CERTIFICATION: OEKO-TEX®</span>
+            <span>FINISH: SAND-WASHED</span>
+          </div>
+          <button class="btn-link" id="matProductLink">VIEW FEATURED PIECE →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interstitial Banner: The Atelier Craft -->
+  <section class="atelier-banner" id="atelier">
+    <div class="atelier-img">
+      <img
+        src="https://images.stockcake.com/public/4/2/c/42ce6fa8-103e-40c5-88ac-bcf883430005/artisan-crafting-pottery-stockcake.jpg"
+        alt="Artisan Crafting" data-label="ATELIER CRAFT">
+    </div>
+    <div class="atelier-content reveal">
+      <span class="eyebrow-gold">THE ATELIER CRAFT (INTERSTITIAL CAMPAIGN)</span>
+      <h2>CRAFTED TO ENDURE</h2>
+      <p>
+        Every Veloura creation is born from slow generational craftsmanship—hand-tailored from
+        responsibly sourced Italian silk, organic wool, and ethically forged sculptural metals.
+      </p>
+      <button class="btn-outline-light" id="meetArtisansBtn">MEET THE ARTISANS</button>
+    </div>
+  </section>
+
+  <!-- Section 02: The Editorial Lookbook -->
+  <section class="section-container" id="editorial">
+    <div class="section-header reveal">
+      <h2><span class="num">02 /</span> THE EDITORIAL LOOKBOOK · AUTUMN WINTER</h2>
+      <p>Click the pulsing coordinates on Look 14 to shop individual pieces.</p>
+    </div>
+
+    <div class="lookbook-grid reveal">
+      <div class="lookbook-main">
+        <img src="https://kufrilifefabrics.com/cdn/shop/files/fall-woven-fabrics-2_600x600_crop_center.jpg?v=1730912182"
+          alt="Look 14" data-label="LOOK 14">
+
+        <!-- Pulsing Coordinate Pins -->
+        <button class="hotspot-pin pin-silk" data-pin="pin1" aria-label="Inspect Silk Gown">+</button>
+        <div class="hotspot-card card-silk" id="pin1">
+          <h4>The Draped Silk Gown</h4>
+          <p>28-Momme Como Silk · $1,250</p>
+          <button onclick="openQuickView('The Draped Silk Gown')">INSPECT PIECE</button>
+        </div>
+
+        <button class="hotspot-pin pin-collar" data-pin="pin2" aria-label="Inspect Molten Collar">+</button>
+        <div class="hotspot-card card-collar" id="pin2">
+          <h4>Sculptural Molten Collar</h4>
+          <p>18k Recycled Vermeil · $680</p>
+          <button onclick="openQuickView('Sculptural Molten Collar')">INSPECT PIECE</button>
+        </div>
+
+        <div class="lookbook-overlay">
+          <span>LOOK 14: THE SILK AND WOOL DIALOGUE</span>
+          <a href="#collections" class="gold-link">SHOP THE LOOKS →</a>
+        </div>
+      </div>
+
+      <div class="lookbook-side">
+        <img
+          src="https://images.stockcake.com/public/1/f/0/1f09f4aa-04e5-4576-bfc0-ff6009d6ca30_medium/colorful-paisley-scarf-stockcake.jpg"
+          alt="Look 15" data-label="LOOK 15">
+      </div>
+      <div class="lookbook-side">
+        <img src="https://t3.ftcdn.net/jpg/14/03/22/96/360_F_1403229651_u3ZiSk51Qoy2DSxXBY9sn94QBJME2g24.jpg"
+          alt="Look 16" data-label="LOOK 16">
+      </div>
+    </div>
+
+    <!-- Editorial Quote -->
+    <blockquote class="press-quote reveal">
+      “A masterclass in modern understatement. The textiles feel like second skin.”
+      <cite>— VOGUE EDITORIAL</cite>
+    </blockquote>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="archive">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand-logo light">VELOURA</div>
+        <p class="locations">PARIS · MILAN · NEW YORK</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="emailInput" placeholder="ENTER YOUR EMAIL FOR ATELIER UPDATES" required />
+          <button type="submit">JOIN THE CLUB →</button>
+        </form>
+        <p id="formMessage" class="form-msg"></p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>THE COLLECTIONS</h4>
+          <ul>
+            <li><a href="#collections">Ready-to-Wear</a></li>
+            <li><a href="#collections">Fine Jewelry</a></li>
+            <li><a href="#collections">Handbags</a></li>
+            <li><a href="#collections">Atelier Home</a></li>
+            <li><a href="#materials">Material Archive</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>THE HOUSE</h4>
+          <ul>
+            <li><a href="#atelier">Our Story</a></li>
+            <li><a href="#materials">Sustainability</a></li>
+            <li><a href="#editorial">Atelier Notes</a></li>
+            <li><a href="#editorial">Journal</a></li>
+            <li><a href="#archive">Stores</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>CLIENT SERVICES</h4>
+          <ul>
+            <li><a href="#" onclick="openSalonModal(event)">Bespoke Inquiries</a></li>
+            <li><a href="#" onclick="openSalonModal(event)">Care & Repairs</a></li>
+            <li><a href="#" onclick="openSalonModal(event)">Private Appointments</a></li>
+            <li><a href="#archive">Shipping & Returns</a></li>
+            <li><a href="#archive">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 VELOURA. ALL RIGHTS RESERVED. · PRIVACY POLICY · TERMS OF USE · SUSTAINABILITY CHARTER</p>
+      <div class="socials">
+        <a href="#">INSTAGRAM</a> · <a href="#">PINTEREST</a> · <a href="#">VIMEO</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Product Quick-View Drawer -->
+  <aside class="drawer" id="quickViewDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <span id="qvCategory">01 / READY-TO-WEAR</span>
+      <button class="close-btn" id="closeQvBtn" aria-label="Close">✕</button>
+    </div>
+    <img id="qvImg" class="qv-img" src="" alt="">
+    <h2 class="qv-title" id="qvTitle">The Draped Silk Gown</h2>
+    <div class="qv-price" id="qvPrice">$1,250</div>
+    <p class="qv-desc" id="qvDesc"></p>
+    <div class="edition-label">SELECT EDITION / SIZE</div>
+    <div class="size-row" id="sizeRow">
+      <button class="size-pill selected">36 IT</button>
+      <button class="size-pill">38 IT</button>
+      <button class="size-pill">40 IT</button>
+      <button class="size-pill">42 IT</button>
+    </div>
+    <button class="btn-dark btn-full" id="addToBagBtn">ADD TO PRIVATE BAG</button>
+  </aside>
+
+  <!-- Private Client Bag Drawer -->
+  <aside class="drawer" id="bagDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <span>PRIVATE CLIENT BAG</span>
+      <button class="close-btn" id="closeBagBtn" aria-label="Close">✕</button>
+    </div>
+    <div class="bag-list" id="bagList"></div>
+    <div class="bag-footer">
+      <div class="bag-total-row">
+        <span>ESTIMATED TOTAL</span>
+        <span id="bagTotal">$0</span>
+      </div>
+      <button class="btn-dark btn-full" id="checkoutBtn">PROCEED TO CONCIERGE CHECKOUT</button>
+      <p id="checkoutMsg" class="form-msg msg-center"></p>
+    </div>
+  </aside>
+
+  <!-- Artisans & Salon Concierge Drawer -->
+  <aside class="drawer" id="conciergeDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <span id="conciergeEyebrow">THE ATELIER CONCIERGE</span>
+      <button class="close-btn" id="closeConciergeBtn" aria-label="Close">✕</button>
+    </div>
+    <div id="conciergeBody"></div>
+  </aside>
+
+  <!-- Fullscreen Search Modal -->
+  <div class="center-modal" id="searchModal">
+    <div class="modal-top-bar">
+      <span class="modal-eyebrow">ARCHIVE & CATALOG SEARCH</span>
+      <button class="close-btn close-light" id="closeSearchBtn" aria-label="Close">✕</button>
+    </div>
+    <input type="text" class="search-input-lg" id="searchInput" placeholder="Type silk, jewelry, tote, alabaster..." />
+    <div class="search-results-grid" id="searchResults"></div>
+  </div>
+
+  <!-- 35mm Campaign Film Modal -->
+  <div class="center-modal" id="filmModal">
+    <div class="film-stage">
+      <div class="modal-top-bar film-top-bar">
+        <span class="modal-eyebrow">35MM CAMPAIGN FILM · VOLUME 04</span>
+        <button class="close-btn close-light" id="closeFilmBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="film-frame">
+        <img id="filmFrameImg"
+          src="https://media.istockphoto.com/id/1296111532/photo/portrait-of-a-young-beautiful-bride-in-full-growth-girl-posing-in-a-room-near-the-window.jpg?s=170667a&w=0&k=20&c=fNd02PxEnmvh8uCGIeM2siYgSMlplYXm0TiQBCGhJ0w="
+          alt="Campaign Film Frame">
+        <div class="film-caption-bar">
+          <div>
+            <div class="film-chapter-tag" id="filmChapterTag">CHAPTER I · 00:14:08</div>
+            <div class="film-chapter-title" id="filmChapterTitle">Silence & Architectural Drape</div>
+          </div>
+          <span class="film-stock">SHOT ON KODAK VISION3 500T</span>
+        </div>
+      </div>
+      <div class="chapter-tabs">
+        <button class="chapter-btn active" data-chap="0">I. SILHOUETTE</button>
+        <button class="chapter-btn" data-chap="1">II. LIGHT ON SILK</button>
+        <button class="chapter-btn" data-chap="2">III. ENDURING FORM</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

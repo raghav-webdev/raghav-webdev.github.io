@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raghav.dev | Web Developer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <meta name="viewport" content="width=device-width,
+  initial-scale=1.0">
+</head>
+
+<body>
+
+  <header class="navbar">
+
+    <div class="logo">
+      RAGHAV<span>.DEV</span>
+    </div>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="nav-right">
+      <div class="live-clock-pill">
+        <span class="clock-dot"></span>
+        <span id="live-clock">10:47 PM IST</span>
+      </div>
+    </div>
+
+    <div class="pop-up">
+      &bull; Available for Projects
+    </div>
+
+  </header>
+
+  <main>
+    <!-- Left Column: Text, Buttons, and Tech Stack -->
+    <div class="hero-left">
+      <div class="pop-up2">
+        <span>&lt;/&gt;</span> Web Developer
+      </div>
+
+      <h1 class="text-1">I Build Websites</h1>
+      <h1 class="text-2">That Grow <span>Businesses.</span></h1>
+
+      <h4 class="text-3">Modern, fast and responsive websites for brands,</h4>
+      <h4 class="text-4">businesses and creators.</h4>
+
+      <a href="contact.html" class="start-project">Start a Project &rarr;</a>
+
+      <a href="projects.html" class="explore-my-work">Explore My Work ▶</a>
+
+      <div class="hero-footer">
+
+        <!-- Top Row: Technologies -->
+        <div class="tech-stack">
+          <!-- HTML5 -->
+          <div class="tech-item">
+            <svg viewBox="0 0 128 128">
+              <path fill="#E44D26" d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z" />
+              <path fill="#F16529" d="M64 116.8l36.378-10.086 8.559-95.878H64z" />
+              <path fill="#EBEBEB"
+                d="M64 52.455H45.788L44.53 38.361H64V24.599H29.489l.33 3.692 3.382 37.927H64zm0 35.743l-.061.017-15.327-4.14-.979-10.975H33.816l1.928 21.609 28.193 7.826.063-.017z" />
+              <path fill="#FFF"
+                d="M63.952 52.455v13.763h16.947l-1.597 17.849-15.35 4.143v14.319l28.215-7.82.207-2.325 3.234-36.233.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092.628-6.978.329-3.692z" />
+            </svg>
+            <span>HTML</span>
+          </div>
+
+          <!-- CSS3 -->
+          <div class="tech-item">
+            <svg viewBox="0 0 128 128">
+              <path fill="#1572B6" d="M18.814 114.123L8.76 1.352h110.48l-10.064 112.754-45.243 12.543-45.119-12.526z" />
+              <path fill="#33A9DC" d="M64.001 117.062l36.559-10.136 8.601-96.354h-45.16v106.49z" />
+              <path fill="#FFF"
+                d="M64.001 51.429h18.302l1.264-14.163H64.001V23.435h34.682l-.332 3.711-3.4 38.114h-30.95V51.429z" />
+              <path fill="#EBEBEB"
+                d="M64.083 87.349l-.061.018-15.403-4.159-.985-11.031H33.752l1.937 21.717 28.331 7.863.063-.018v-14.39z" />
+              <path fill="#FFF"
+                d="M81.127 64.675l-1.666 18.522-15.426 4.164v14.39l28.354-7.858.208-2.337 2.406-26.881H81.127z" />
+              <path fill="#EBEBEB"
+                d="M64.048 23.435v13.831H30.64l-.277-3.108-.63-7.012-.331-3.711h34.646zm-.047 27.996v13.831H48.792l-.277-3.108-.631-7.012-.33-3.711h16.447z" />
+            </svg>
+            <span>CSS</span>
+          </div>
+
+          <!-- JavaScript -->
+          <div class="tech-item">
+            <svg viewBox="0 0 128 128">
+              <path fill="#F7DF1E" d="M1.408 1.408h125.184v125.185H1.408z" />
+              <path fill="#000"
+                d="M84.492 98.711c2.592 4.234 5.968 7.348 11.936 7.348 5.016 0 8.219-2.508 8.219-5.968 0-4.15-3.289-5.619-8.809-8.033l-3.025-1.298c-8.73-3.719-14.525-8.383-14.525-18.234 0-9.074 6.912-15.984 17.717-15.984 7.691 0 13.225 2.678 17.203 9.693l-9.416 6.049c-2.074-3.719-4.314-5.186-7.787-5.186-3.545 0-5.791 2.248-5.791 5.186 0 3.631 2.246 5.1 7.432 7.348l3.025 1.297c10.281 4.408 16.078 8.902 16.078 19.01 0 10.893-8.559 16.854-20.049 16.854-11.232 0-18.494-5.357-22.043-12.371l9.825-5.711zm-42.732.971c1.902 3.373 3.631 6.225 7.787 6.225 3.977 0 6.484-1.557 6.484-7.607V57.232h12.102v41.227c0 12.463-7.305 18.145-17.977 18.145-9.643 0-15.225-4.99-18.068-11.008l9.672-5.914z" />
+            </svg>
+            <span>JavaScript</span>
+          </div>
+
+          <!-- Divider & + More -->
+          <div class="divider"></div>
+          <a href="#skills" class="more-link">+ More</a>
+        </div>
+
+        <!-- Bottom Row: Scroll Down -->
+        <div class="scroll-indicator">
+          <div class="mouse-icon">
+            <div class="mouse-wheel"></div>
+          </div>
+          <span>Scroll Down</span>
+          <div class="fading-line"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Right Column: Side Image -->
+    <div class="side-image">
+      <img src="pictures/side-image.png" alt="side-image">
+    </div>
+
+    <div class="side-image-box">
+      <p class="p-2">&lt;/&gt;</p>
+      <div class="divider-2"></div>
+      <div class="texts">
+        <h4>Clean Code</h4>
+        <p>Better Results</p>
+      </div>
+    </div>
+
+    <div class="side-image-box-2">
+      <p class="p-3">&#9889</p>
+      <div class="divider-2"></div>
+      <div class="texts">
+        <h4>Fast Work</h4>
+        <p>On Time</p>
+      </div>
+    </div>
+  </main>
+
+  <section class="hero">
+    <div class="hero-main">
+      <p class="p-4"> &#43</p>
+      <div class="texts-2">
+        <p>Why Choose Me?</p>
+      </div>
+    </div>
+
+
+    <h1 class="texts-3-texts">What You Get</h1>
+    <p class="p-5">High quality, modern and reliable web solutions.</p>
+
+
+    <div class="features-grid">
+      <!-- Card 1: Clean Code -->
+      <div class="feature-card">
+        <div class="icon-circle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+            <line x1="14" y1="4" x2="10" y2="20"></line>
+          </svg>
+        </div>
+        <div class="card-text">
+          <h3>Clean Code</h3>
+          <p>Well structured &amp; maintainable code.</p>
+        </div>
+      </div>
+
+      <!-- Card 2: Fast Performance -->
+      <div class="feature-card">
+        <div class="icon-circle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#1a1a1a">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+          </svg>
+        </div>
+        <div class="card-text">
+          <h3>Fast Performance</h3>
+          <p>Blazing fast loading for a better experience.</p>
+        </div>
+      </div>
+
+      <!-- Card 3: Fully Responsive -->
+      <div class="feature-card">
+        <div class="icon-circle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="2" ry="2"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+        </div>
+        <div class="card-text">
+          <h3>Fully Responsive</h3>
+          <p>Perfect on all devices.</p>
+        </div>
+      </div>
+
+      <!-- Card 4: Ongoing Support -->
+      <div class="feature-card">
+        <div class="icon-circle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+            <path
+              d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z">
+            </path>
+          </svg>
+        </div>
+        <div class="card-text">
+          <h3>Ongoing Support</h3>
+          <p>I'm here even after project delivery.</p>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="stats-banner">
+      <!-- Stat 1: Projects Completed -->
+      <div class="stat-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="#1a1a1a">
+          <path
+            d="M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 4H4V8h16v2z" />
+        </svg>
+        <div class="stat-text">
+          <h3>10+</h3>
+          <p>Projects Completed</p>
+        </div>
+      </div>
+
+      <!-- Stat 2: Client Satisfaction -->
+      <div class="stat-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+          <line x1="9" y1="9" x2="9.01" y2="9"></line>
+          <line x1="15" y1="9" x2="15.01" y2="9"></line>
+        </svg>
+        <div class="stat-text">
+          <h3>100<span>%</span></h3>
+          <p>Client Satisfaction</p>
+        </div>
+      </div>
+
+      <!-- Stat 3: Response Time -->
+      <div class="stat-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <div class="stat-text">
+          <h3>24h</h3>
+          <p>Response Time</p>
+        </div>
+      </div>
+
+      <!-- Stat 4: On-Time Delivery -->
+      <div class="stat-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+          <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z">
+          </path>
+          <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+          <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+        </svg>
+        <div class="stat-text">
+          <h3>100<span>%</span></h3>
+          <p>On-Time Delivery</p>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 1. FEATURED PROJECTS SECTION -->
+    <section id="projects" class="section-container">
+      <div class="section-header-row">
+        <div>
+          <span class="pill-badge">My Work</span>
+          <h2 class="section-heading">Featured Projects</h2>
+          <p class="section-sub">Some of my recent work.</p>
+        </div>
+        <a href="projects.html" class="dark-pill-btn">View All Projects →</a>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <div class="project-card">
+          <div class="project-thumb dark-thumb">
+            <span class="thumb-tag">VELOURA</span>
+            <h4>Cloth Website<br>all cloths</h4>
+            <a href="projects/veloura/index.html" class="mini-btn">Open →</a>
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>Veloura – Clothing Brand</h3>
+              <p>Modern e-commerce website</p>
+            </div>
+            <span class="category-tag">E-Commerce</span>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card">
+          <div class="project-thumb light-thumb">
+            <span class="thumb-tag-dark">RAGHAV</span>
+            <h4>Dream. Code. Create.</h4>
+            <a href="contact.html" class="mini-btn-dark">Let's Talk →</a>
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>Personal Portfolio</h3>
+              <p>My developer portfolio</p>
+            </div>
+            <span class="category-tag">Portfolio</span>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card">
+          <div class="project-thumb coming-soon-thumb">
+            <div class="rocket-icon">🚀</div>
+            <h4>Coming Soon</h4>
+            <p>Stay tuned for more amazing projects!</p>
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>Next Big Project</h3>
+              <p>Something exciting is coming...</p>
+            </div>
+            <span class="category-tag">Coming Soon</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME SECTION -->
+    <section id="about" class="beige-band">
+      <div class="section-container about-grid">
+        <!-- Left Image Box -->
+        <div class="about-img-box">
+          <!-- Apni photo ka path yahan dalein -->
+          <img src="pictures/download (1).jpg" alt="Raghav">
+        </div>
+
+        <!-- Middle Info -->
+        <div class="about-bio">
+          <span class="pill-badge">About Me</span>
+          <h2 class="section-heading">Hey, I'm Raghav 👋</h2>
+          <p class="bio-desc">
+            I'm a passionate web developer who loves building beautiful, fast and user-friendly websites. I enjoy
+            coding, learning new skills and turning ideas into reality.
+          </p>
+          <div class="about-stats">
+            <div>
+              <strong>13+</strong>
+              <span>Years Old</span>
+            </div>
+            <div>
+              <strong>8th</strong>
+              <span>Class</span>
+            </div>
+            <div>
+              <strong>India</strong>
+              <span>Location</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Checklist & CTA -->
+        <div class="about-skills-list">
+          <ul>
+            <li><span>✔</span> Web Development</li>
+            <li><span>✔</span> UI/UX Design</li>
+            <li><span>✔</span> Problem Solving</li>
+            <li><span>✔</span> Always Learning</li>
+          </ul>
+          <a href="contact.html" class="dark-pill-btn">Let's Connect →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MY SKILLS SECTION -->
+    <section id="skills" class="section-container text-center">
+      <h2 class="section-heading">My Skills</h2>
+      <p class="section-sub">Technologies I work with.</p>
+
+      <div class="skills-row">
+        <div class="skill-box">
+          <div class="skill-icon html-bg">
+            <img src="pictures/text.png">
+          </div>
+          <span>HTML</span>
+        </div>
+        <div class="skill-box">
+          <div class="skill-icon css-bg">
+            <img src="pictures/css-3.png">
+          </div>
+          <span>CSS</span>
+        </div>
+        <div class="skill-box">
+          <div class="skill-icon js-bg">
+            <img src="pictures/java-script.png">
+          </div>
+          <span>JavaScript</span>
+        </div>
+        <div class="skill-box">
+          <div class="skill-icon git-bg">
+            <img src="pictures/github.png">
+          </div>
+          <span>Git &amp; GitHub</span>
+        </div>
+        <div class="skill-box">
+          <div class="skill-icon figma-bg">
+            <img src="pictures/icons8-logo-figma-48.png">
+          </div>
+          <span>Figma</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SERVICES / WHAT I OFFER SECTION -->
+    <section id="services">
+      <div class="section-container">
+        <div class="section-header-row">
+          <div>
+            <span class="pill-badge">Services</span>
+            <h2 class="section-heading">What I Offer</h2>
+            <p class="section-sub">Turn your ideas into a stunning digital presence.</p>
+          </div>
+          <a href="contact.html" class="dark-pill-btn">Get In Touch →</a>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="icon-circle">
+              <img src="pictures/icons8-computer-64.png">
+            </div>
+            <div>
+              <h3>Website Development</h3>
+              <p>Business, portfolio and custom websites.</p>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="icon-circle">
+              <img src="pictures/icons8-rocket-48.png">
+            </div>
+            <div>
+              <h3>Landing Pages</h3>
+              <p>High-converting landing pages for your business.</p>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="icon-circle">
+              <img src="pictures/ux.png">
+            </div>
+            <div>
+              <h3>UI/UX Design</h3>
+              <p>Modern and clean designs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOME PAGE CTA BANNER (Replaces redundant contact form) -->
+    <section class="home-cta-section">
+      <div class="home-cta-card">
+        <div class="cta-left">
+          <span class="cta-pill">
+            <span class="pulse-dot"></span> Available for New Projects
+          </span>
+          <h2>Have a project in mind? <br />Let’s build it together.</h2>
+          <p>
+            Whether you need a high-converting brand website, a modern landing page, or a custom frontend build—let’s
+            turn your idea into reality.
+          </p>
+          <div class="cta-btn-row">
+            <a href="contact.html" class="btn-cream-lg">Start a Project &rarr;</a>
+            <a href="projects.html" class="btn-dark-ghost">Explore Work</a>
+          </div>
+        </div>
+
+        <!-- Quick Direct Contact Card inside Banner -->
+        <div class="cta-right-box">
+          <span class="box-kicker">DIRECT REACH</span>
+          <a href="mailto:raghav.dev@gmail.com" class="direct-item">
+            <strong>raghavbuilds.dev@gmail.com</strong>
+            <span>Drop an email anytime &#8599;</span>
+          </a>
+          <a href="tel:+917668279463" class="direct-item">
+            <strong>+91 76682 79463</strong>
+            <span>Call or WhatsApp &bull; IST</span>
+          </a>
+          <div class="direct-loc">
+            📍 Roorkee, India &bull; Remote Worldwide
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRUCTURED MULTI-COLUMN FOOTER -->
+    <footer class="main-footer">
+      <div class="footer-top">
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <a href="index.html" class="logo">RAGHAV<span>.DEV</span></a>
+          <p>
+            Frontend web developer crafting fast, responsive, and high-converting digital experiences for growing
+            brands.
+          </p>
+          <div class="footer-socials">
+            <a href="#" aria-label="GitHub">GitHub</a>
+            <a href="#" aria-label="Instagram">Instagram</a>
+            <a href="#" aria-label="YouTube">YouTube</a>
+            <a href="#" aria-label="LinkedIn">LinkedIn</a>
+          </div>
+        </div>
+
+        <!-- Navigation Column -->
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Services Column -->
+        <div class="footer-col">
+          <h4>Capabilities</h4>
+          <ul>
+            <li><a href="skills.html">Responsive Web Design</a></li>
+            <li><a href="skills.html">Landing Page Builds</a></li>
+            <li><a href="skills.html">UI/UX to Clean Code</a></li>
+            <li><a href="skills.html">Speed &amp; SEO Optimization</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Raghav Dev. All rights reserved.</span>
+        <span>Designed &amp; Built with Clean Code</span>
+      </div>
+    </footer>
+
+
+    <!-- Aesthetic Studio Loader (Balanced & Clean) -->
+<div id="studio-loader" class="is-loading">
+    <!-- 4 Staggered Pillars -->
+    <div class="pillar-wrap">
+        <div class="pillar"></div>
+        <div class="pillar"></div>
+        <div class="pillar"></div>
+        <div class="pillar"></div>
+    </div>
+
+    <!-- Subtle Grid & Mouse Spotlight -->
+    <div class="loader-grid-bg"></div>
+    <div class="loader-glow" id="loader-glow"></div>
+
+    <!-- Center Floating Glass Pill -->
+    <div class="loader-card-clean" id="loader-card-clean">
+        <div class="card-top-row">
+            <span class="code-comment" id="loader-route">// HOME</span>
+            <span class="loader-pct" id="loader-pct">00%</span>
+        </div>
+
+        <h1 class="loader-brand-text" id="loader-scramble">&lt;RAGHAV DEV /&gt;</h1>
+
+        <div class="sleek-bar">
+            <div class="sleek-fill" id="sleek-fill"></div>
+        </div>
+    </div>
+</div>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taktix — Daily Task &amp; Workout Operating System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Sticky Top Navigation -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand-group">
+        <span class="brand">TAKTIX</span>
+        <span class="version-pill">v2.0 // LOCAL ENGINE</span>
+      </div>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#workspace">Workspace</a>
+        <a href="#analytics">Analytics</a>
+        <button class="theme-btn" id="themeToggle" title="Toggle Light/Dark Theme">◐ Theme</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Editorial Boot Loader -->
+  <div id="loader" class="loader-screen">
+    <div class="loader-box">
+      <div class="loader-top">
+        <span class="loader-brand">TAKTIX // OS</span>
+        <span id="loaderPercent" class="loader-pct">0%</span>
+      </div>
+      <div class="loader-track">
+        <div id="loaderFill" class="loader-fill"></div>
+      </div>
+      <div id="loaderStatus" class="loader-status">INITIALIZING LOCAL ENGINE...</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Hero / Overview Section -->
+    <header class="hero-section" id="overview">
+      <div class="hero-left">
+        <div class="eyebrow">00 // PERSONAL EXECUTION &amp; TRAINING LOG</div>
+        <h1 class="hero-title">Daily Discipline, Engineered Locally.</h1>
+        <p class="hero-desc">
+          A zero-latency daily task manager and strength training tracker built with pure HTML, CSS, and JavaScript.
+          Every task, set, and habit syncs directly to your browser storage.
+        </p>
+      </div>
+      <div class="hero-right">
+        <div class="meta-card">
+          <div class="meta-row">
+            <span class="meta-label">SESSION DATE</span>
+            <span class="meta-val" id="currentDate">—</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">LIVE CLOCK</span>
+            <span class="meta-val" id="liveClock">00:00:00</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">STORAGE STATUS</span>
+            <span class="meta-val status-ok"><span class="dot"></span> SYNCED (0ms)</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Overall Execution Progress Bar -->
+    <section class="card progress-card">
+      <div class="progress-header">
+        <span id="progressHeading">OVERALL DAILY EXECUTION // 0%</span>
+        <span class="big-pct" id="progressPercent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+      <div class="progress-sub">
+        <span id="progressCount">0 of 0 objectives completed today</span>
+        <div class="progress-actions">
+          <button class="btn-ghost" id="exportBtn">Export JSON</button>
+          <button class="btn-ghost" id="clearCompletedBtn">Clear Done</button>
+          <button class="btn-ghost" id="resetDemoBtn">Reset Demo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Daily Vitals / Habits Strip -->
+    <section class="vitals-grid">
+      <div class="card vital-card">
+        <div class="vital-top">
+          <span class="vital-label">HYDRATION TARGET</span>
+          <span class="pill" id="waterVal">2.5 / 4.0 L</span>
+        </div>
+        <div class="vital-controls">
+          <button class="btn-ghost" id="waterMinus">− 0.5L</button>
+          <div class="mini-track">
+            <div class="mini-fill" id="waterBar"></div>
+          </div>
+          <button class="btn btn-sm" id="waterPlus">+ 0.5L</button>
+        </div>
+      </div>
+
+      <div class="card vital-card">
+        <div class="vital-top">
+          <span class="vital-label">DAILY FOCUS BLOCKS</span>
+          <span class="pill" id="focusVal">2 / 4 Sessions</span>
+        </div>
+        <div class="vital-controls">
+          <button class="btn-ghost" id="focusMinus">− 1</button>
+          <div class="mini-track">
+            <div class="mini-fill" id="focusBar"></div>
+          </div>
+          <button class="btn btn-sm" id="focusPlus">+ 1</button>
+        </div>
+      </div>
+
+      <div class="card vital-card">
+        <div class="vital-top">
+          <span class="vital-label">TRAINING VOLUME</span>
+          <span class="pill" id="volumeVal">0 kg Lifted</span>
+        </div>
+        <p class="vital-note">Calculated automatically from completed sets &amp; load.</p>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Interactive Workspace -->
+    <main class="workspace-grid" id="workspace">
+      <!-- 01 Daily Tasks -->
+      <section class="card">
+        <div class="section-title">
+          <span>01 // DAILY TASKS &amp; PRIORITIES</span>
+          <span class="pill" id="taskStats">0/0</span>
+        </div>
+
+        <div class="filter-bar" id="taskFilters">
+          <button class="filter-btn active" data-filter="All">All</button>
+          <button class="filter-btn" data-filter="Work">Work</button>
+          <button class="filter-btn" data-filter="Study">Study</button>
+          <button class="filter-btn" data-filter="Habit">Habit</button>
+        </div>
+
+        <form class="add-form" id="taskForm">
+          <input type="text" id="taskInput" placeholder="Add new task..." required />
+          <select id="taskTag">
+            <option value="Work">Work</option>
+            <option value="Study">Study</option>
+            <option value="Habit">Habit</option>
+          </select>
+          <select id="taskPriority">
+            <option value="High">High</option>
+            <option value="Med" selected>Med</option>
+            <option value="Low">Low</option>
+          </select>
+          <input type="time" id="taskTime" value="18:00" />
+          <button type="submit" class="btn">Add</button>
+        </form>
+
+        <ul class="item-list" id="taskList"></ul>
+      </section>
+
+      <!-- 02 Workout Routine -->
+      <section class="card">
+        <div class="section-title">
+          <span>02 // STRENGTH &amp; WORKOUT LOG</span>
+          <span class="pill" id="workoutStats">0/0</span>
+        </div>
+
+        <!-- Built-in Rest Timer -->
+        <div class="timer-bar">
+          <span class="timer-label">REST TIMER // <strong id="timerDisplay">01:30</strong></span>
+          <div class="timer-controls">
+            <button class="btn-ghost" data-seconds="60">60s</button>
+            <button class="btn-ghost" data-seconds="90">90s</button>
+            <button class="btn-ghost" data-seconds="120">2m</button>
+            <button class="btn btn-sm" id="timerToggleBtn">Start</button>
+          </div>
+        </div>
+
+        <form class="add-form" id="workoutForm">
+          <input type="text" id="workoutInput" placeholder="Exercise name (e.g., Barbell Squat)" required />
+          <input type="number" id="workoutSets" placeholder="Sets" min="1" max="10" value="3" class="num-input" />
+          <input type="number" id="workoutReps" placeholder="Reps" min="1" max="50" value="10" class="num-input" />
+          <input type="number" id="workoutLoad" placeholder="kg" min="0" step="2.5" value="60" class="num-input" />
+          <button type="submit" class="btn">Add</button>
+        </form>
+
+        <ul class="item-list" id="workoutList"></ul>
+      </section>
+    </main>
+
+    <!-- 03 Weekly Consistency & Daily Notes Section -->
+    <section class="bottom-grid" id="analytics">
+      <div class="card">
+        <div class="section-title">
+          <span>03 // WEEKLY CONSISTENCY LOG</span>
+          <span class="pill">7-DAY STREAK TRACKER</span>
+        </div>
+        <p class="section-sub">Click any day to toggle your daily completion check-in.</p>
+        <div class="week-grid" id="weekGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>04 // SESSION SCRATCHPAD</span>
+          <span class="pill" id="noteStatus">AUTO-SAVED</span>
+        </div>
+        <textarea id="scratchpad" rows="5"
+          placeholder="Write quick workout cues, progressive overload notes, or tomorrow's priorities..."></textarea>
+      </div>
+    </section>
+
+    <!-- Full Footer -->
+    <footer class="footer-bar">
+      <div>
+        <strong>TAKTIX OPERATING SYSTEM</strong> — Built with Vanilla HTML5, CSS Grid &amp; ES6 JavaScript.
+      </div>
+      <div id="lastSavedText">● Local Storage Active // Ready</div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

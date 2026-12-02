@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Roast — Artisanal Café &amp; Micro-Roastery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Sticky Navigation -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">AURA ROAST</a>
+      <div class="nav-links" id="navLinks">
+        <a href="#story">Our Craft</a>
+        <a href="#menu">Menu</a>
+        <a href="#visit">Hours &amp; Location</a>
+        <a href="#reserve" class="btn btn-sm">Reserve a Table</a>
+      </div>
+
+      
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </nav>
+
+  <!-- Coffee Brewing Loader -->
+  <div id="coffeeLoader" class="coffee-loader">
+    <div class="loader-card">
+      <div class="brew-cup">
+        <div class="brew-steam">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="brew-mug">
+          <div class="brew-liquid" id="brewLiquid"></div>
+        </div>
+        <div class="brew-handle"></div>
+        <div class="brew-plate"></div>
+      </div>
+
+      <div class="loader-brand">AURA ROAST</div>
+      <div class="loader-text" id="brewStatus">GRINDING SINGLE-ORIGIN BEANS...</div>
+
+      <div class="brew-bar-track">
+        <div class="brew-bar-fill" id="brewBarFill"></div>
+      </div>
+      <div class="brew-pct" id="brewPct">0%</div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero" id="top">
+    <div class="container hero-grid">
+      <div class="hero-content reveal">
+        <span class="eyebrow">SMALL-BATCH MICRO-ROASTERY // EST. 2024</span>
+        <h1>Slow-Roasted Coffee, Crafted for Quiet Mornings.</h1>
+        <p>
+          Single-origin beans roasted daily in small batches, paired with warm sourdough pastries and an unhurried
+          neighborhood atmosphere.
+        </p>
+        <div class="hero-actions">
+          <a href="#reserve" class="btn">Book a Table</a>
+          <a href="#menu" class="btn btn-outline">Explore Menu</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <strong>100%</strong>
+            <span>Single-Origin Arabica</span>
+          </div>
+          <div>
+            <strong>48 HRS</strong>
+            <span>Roast-to-Cup Freshness</span>
+          </div>
+          <div>
+            <strong>4.9 ★</strong>
+            <span>Local Guest Rating</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="coffee-card">
+          <div class="card-badge">TODAY'S FEATURED POUR</div>
+          <div class="cup-art" aria-hidden="true">
+            <div class="steam"><span></span><span></span><span></span></div>
+            <div class="cup-rim"></div>
+            <div class="cup-body"></div>
+            <div class="cup-saucer"></div>
+          </div>
+          <h3>Ethiopian Yirgacheffe</h3>
+          <p>Washed Process • Bergamot, Jasmine &amp; Honey Notes</p>
+          <div class="card-footer">
+            <span>Brewed to Order</span>
+            <strong>₹240</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Brand Story / Highlights -->
+  <section class="section" id="story">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">01 // OUR PHILOSOPHY</span>
+        <h2>From Farm Altitude to Your Morning Cup</h2>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card reveal">
+          <span class="pillar-num">01</span>
+          <h3>Direct-Trade Sourcing</h3>
+          <p>We partner directly with high-altitude estates in Chikmagalur, Ethiopia, and Colombia for transparent,
+            ethical harvests.</p>
+        </article>
+        <article class="pillar-card reveal">
+          <span class="pillar-num">02</span>
+          <h3>Precision Small-Batch Roasting</h3>
+          <p>Every drum roast is profiled to highlight natural sweetness and floral clarity without bitter
+            over-roasting.</p>
+        </article>
+        <article class="pillar-card reveal">
+          <span class="pillar-num">03</span>
+          <h3>In-House Artisanal Bakery</h3>
+          <p>Naturally leavened croissants, cardamom knots, and sourdough tartines baked fresh at 6:00 AM every morning.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu Tabs -->
+  <section class="section section-alt" id="menu">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">02 // CURATED MENU</span>
+        <h2>Seasonal Brews &amp; Bakery</h2>
+      </div>
+
+      <div class="menu-tabs reveal" role="tablist">
+        <button class="tab-btn active" data-tab="espresso">Espresso Bar</button>
+        <button class="tab-btn" data-tab="cold">Pour-Over &amp; Cold Brew</button>
+        <button class="tab-btn" data-tab="bakery">Artisanal Bakery</button>
+      </div>
+
+      <div class="menu-grid reveal" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- Table Reservation & Location -->
+  <section class="section" id="reserve">
+    <div class="container reserve-grid">
+      <!-- Info Column -->
+      <div class="visit-info reveal" id="visit">
+        <span class="eyebrow">03 // VISIT &amp; RESERVATIONS</span>
+        <h2>Pull Up a Chair at Aura Roast</h2>
+        <p>
+          Whether you're settling in for deep work, catching up with friends, or tasting our seasonal flight, reserve
+          your table ahead of time.
+        </p>
+
+        <div class="info-list">
+          <div class="info-item">
+            <strong>LOCATION</strong>
+            <span>42 Heritage Lane, Civil Lines, Roorkee</span>
+          </div>
+          <div class="info-item">
+            <strong>OPENING HOURS</strong>
+            <span>Mon – Fri: 7:30 AM – 10:00 PM<br />Sat – Sun: 8:00 AM – 11:00 PM</span>
+          </div>
+          <div class="info-item">
+            <strong>CONTACT</strong>
+            <span>hello@auraroast.cafe • +91 98765 43210</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reservation Form Column -->
+      <div class="form-card reveal">
+        <h3>Reserve a Table</h3>
+        <form id="reserveForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="guestName">Full Name</label>
+              <input type="text" id="guestName" placeholder="Raghav Kumar" required />
+            </div>
+            <div class="form-group">
+              <label for="guestPhone">Phone Number</label>
+              <input type="tel" id="guestPhone" placeholder="+91 98765 00000" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="resDate">Date</label>
+              <input type="date" id="resDate" required />
+            </div>
+            <div class="form-group">
+              <label for="resTime">Time Slot</label>
+              <select id="resTime">
+                <option value="09:00 AM">09:00 AM — Morning Brew</option>
+                <option value="12:30 PM">12:30 PM — Midday Lunch</option>
+                <option value="04:30 PM" selected>04:30 PM — Sunset Pour-Over</option>
+                <option value="07:30 PM">07:30 PM — Evening Lounge</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="guestCount">Guests</label>
+              <select id="guestCount">
+                <option value="1 Guest">1 Guest (Solo Table)</option>
+                <option value="2 Guests" selected>2 Guests</option>
+                <option value="4 Guests">4 Guests</option>
+                <option value="6 Guests">6+ Guests (Window Booth)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="seatingPref">Seating Preference</label>
+              <select id="seatingPref">
+                <option value="Indoor Roastery">Indoor Roastery</option>
+                <option value="Garden Courtyard">Garden Courtyard</option>
+                <option value="Espresso Bar Counter">Espresso Bar Counter</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-full">Confirm Reservation</button>
+        </form>
+
+        <!-- Saved Booking Confirmation -->
+        <div id="bookingConfirmation" class="booking-confirm hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>AURA ROAST</strong> — Artisanal Café &amp; Micro-Roastery
+      </div>
+      <div>Crafted with HTML5, CSS Animations &amp; Vanilla JS</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

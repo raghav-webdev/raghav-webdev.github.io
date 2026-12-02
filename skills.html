@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills | Raghav.dev</title>
+  <link rel="stylesheet" href="css/skills.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="index.html" class="logo">RAGHAV<span>.DEV</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="skills.html" class="active">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <div class="live-clock-pill">
+        <span class="clock-dot"></span>
+        <span id="live-clock">10:47 PM IST</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="skills-container">
+
+    <!-- HERO SECTION + INTERCONNECTED STACK NODES -->
+    <section class="skills-hero">
+      <div class="hero-left">
+        <div class="pill-badge">
+          <span class="code-icon">&lt;/&gt;</span> Technical Arsenal
+        </div>
+
+        <h1>
+          Engineering Fast, <br />
+          <span class="accent">Interactive Web Craft.</span>
+        </h1>
+
+        <p class="hero-desc">
+          A curated system of languages, modern frameworks, and design tooling engineered for performance,
+          accessibility, and high conversion.
+        </p>
+
+        <div class="hero-tags">
+          <span>⚡ Fast TTI</span> &bull;
+          <span>Mobile First</span> &bull;
+          <span>Semantic Code</span> &bull;
+          <span>Accessibility WCAG 2.1</span>
+        </div>
+      </div>
+
+      <!-- Right: Architectural Stack Diagram Card -->
+      <div class="architecture-card">
+        <div class="arch-header">Architectural Tech Stack &amp; Interconnected Nodes</div>
+        <div class="node-canvas">
+          <!-- SVG Connector Lines -->
+          <svg class="node-lines" viewBox="0 0 400 240" preserveAspectRatio="none">
+            <path d="M90,55 L200,35 L310,65" />
+            <path d="M90,55 L85,125 L200,120 L310,65" />
+            <path d="M200,120 L315,125" />
+            <path d="M85,125 L105,185 L200,120" />
+            <path d="M200,120 L290,185 L180,210 L105,185" />
+          </svg>
+
+          <!-- Floating Stack Nodes -->
+          <div class="stack-node" style="top: 14%; left: 10%;">HTML5</div>
+          <div class="stack-node" style="top: 6%; left: 42%;">CSS3 / Grid</div>
+          <div class="stack-node" style="top: 18%; right: 8%;">JavaScript</div>
+          <div class="stack-node" style="top: 44%; left: 6%;">React.js</div>
+          <div class="stack-node active-node" style="top: 43%; left: 40%;">Tailwind CSS</div>
+          <div class="stack-node" style="top: 45%; right: 6%;">Next.js</div>
+          <div class="stack-node" style="bottom: 18%; left: 14%;">Figma</div>
+          <div class="stack-node" style="bottom: 18%; right: 12%;">Performance</div>
+          <div class="stack-node" style="bottom: 5%; left: 44%;">Git &amp; GitHub</div>
+        </div>
+        <div class="arch-footer">
+          <span class="green-dot"></span> Active Ecosystem • Clean Dependencies
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 02: INTERACTIVE STACK MATRIX & LIVE INSPECTOR -->
+    <section class="inspector-section">
+      <div class="section-head">
+        <span class="kicker">CHAPTER 02 — THE ENGINE</span>
+        <h2>Interactive Stack Matrix &amp; Live Inspector</h2>
+      </div>
+
+      <div class="inspector-grid">
+        <!-- Left: Clickable Skill Matrix -->
+        <div class="matrix-panel">
+          <div class="matrix-group">
+            <h3>Core Languages</h3>
+            <div class="pill-row">
+              <button type="button" class="skill-pill" data-skill="html">HTML5 &amp; Semantic</button>
+              <button type="button" class="skill-pill active" data-skill="css">CSS3 / Grid &amp; Flexbox</button>
+              <button type="button" class="skill-pill" data-skill="js">JavaScript (ES6+)</button>
+            </div>
+          </div>
+
+          <div class="matrix-group">
+            <h3>Frameworks &amp; UI</h3>
+            <div class="pill-row">
+              <button type="button" class="skill-pill" data-skill="react">React.js</button>
+              <button type="button" class="skill-pill" data-skill="next">Next.js</button>
+              <button type="button" class="skill-pill" data-skill="tailwind">Tailwind CSS</button>
+              <button type="button" class="skill-pill" data-skill="motion">Framer Motion</button>
+            </div>
+          </div>
+
+          <div class="matrix-group">
+            <h3>Design &amp; Tooling</h3>
+            <div class="pill-row">
+              <button type="button" class="skill-pill" data-skill="figma">Figma to Code</button>
+              <button type="button" class="skill-pill" data-skill="git">Git &amp; Version Control</button>
+              <button type="button" class="skill-pill" data-skill="vitals">Web Vitals &amp; Speed</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Dark Code Terminal + Mini Preview -->
+        <div class="terminal-panel">
+          <div class="terminal-top">
+            <div class="t-dots"><span></span><span></span><span></span></div>
+            <span class="t-badge" id="skillFocusBadge">Focus: CSS3 / Grid &amp; Flexbox</span>
+          </div>
+
+          <div class="terminal-tabs">
+            <span class="t-file" id="skillFileName">css-grid-proof.css</span>
+            <span class="t-level" id="skillProficiency">Proficiency: 95% • Advanced</span>
+          </div>
+
+          <pre class="terminal-code"><code id="skillCodeOutput">/* Core Responsive Grid Architecture */
+:root { --grid-gap: 24px; --col-width: minmax(280px, 1fr); }
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, var(--col-width));
+  gap: var(--grid-gap);
+}</code></pre>
+
+          <div class="terminal-meta" id="skillUsageNote">
+            Used in 25+ Production Builds • Responsive fluid scaling • Clean custom properties
+          </div>
+
+          <!-- Live Rendered Mini Preview Bar -->
+          <div class="mini-browser">
+            <div class="browser-bar"><i></i><i></i><i></i></div>
+            <div class="browser-stage">
+              <span class="preview-label" id="skillPreviewText">Fluid 3-Column Bento Grid Active</span>
+              <span class="render-pill">Rendered in 0.4ms</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 03: PERFORMANCE & CRAFT BENCHMARKS -->
+    <section class="benchmarks-section">
+      <span class="kicker">PERFORMANCE &amp; CRAFT BENCHMARKS</span>
+
+      <div class="benchmarks-grid">
+        <!-- Card 1: 99/100 Lighthouse Gauge -->
+        <div class="bench-card">
+          <div class="gauge-wrap">
+            <svg viewBox="0 0 100 100">
+              <circle class="ring-bg" cx="50" cy="50" r="42"></circle>
+              <circle class="ring-fg" cx="50" cy="50" r="42"></circle>
+            </svg>
+            <div class="gauge-text">
+              <strong>99<span>/100</span></strong>
+              <small>••••</small>
+            </div>
+          </div>
+          <h3>Sub-Second Load Times</h3>
+          <p>99+ Performance, 100% SEO, 100% Best Practices on Core Web Vitals.</p>
+        </div>
+
+        <!-- Card 2: Interactive Breakpoint Switcher -->
+        <div class="bench-card">
+          <div class="device-stage">
+            <div class="device-mockup desktop" id="deviceMockup">
+              <div class="dev-bar"></div>
+              <div class="dev-cols">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+          <div class="bp-controls">
+            <button type="button" class="bp-btn" data-bp="mobile">320px</button>
+            <button type="button" class="bp-btn" data-bp="tablet">768px</button>
+            <button type="button" class="bp-btn active" data-bp="desktop">1200px</button>
+          </div>
+          <h3>Fluid Responsive Framework</h3>
+          <p>Adaptive fluid sizing across all screen sizes and device constraints.</p>
+        </div>
+
+        <!-- Card 3: Semantic HTML Tree -->
+        <div class="bench-card">
+          <div class="dom-tree">
+            <span class="dom-tag">&lt;header&gt;</span>
+            <span class="dom-tag indent-1">&lt;main&gt;</span>
+            <span class="dom-tag indent-2">&lt;section&gt;</span>
+            <span class="dom-tag indent-3">&lt;article&gt;</span>
+          </div>
+          <h3>Semantic Code &amp; Accessibility</h3>
+          <p>Accessible, WCAG 2.1 compliant HTML ensuring maximum SEO reach and assistive tech compatibility.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DARK CTA BANNER -->
+    <section class="skills-cta">
+      <h2>Ready to turn ideas into fast, modern interfaces?</h2>
+      <p>Let’s collaborate on your next responsive website, custom component system, or frontend project.</p>
+      <div class="cta-btns">
+        <a href="projects.html" class="btn-cream">Explore Projects &rarr;</a>
+        <a href="index.html#contact" class="btn-dark-outline">Let's Connect &rarr;</a>
+      </div>
+      <div class="cta-links">
+        <span>raghavbuilds.dev@gmail.com</span> &bull; <span>Roorkee, India</span> &bull; <span>Remote Worldwide</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

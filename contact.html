@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Raghav.dev</title>
+  <link rel="stylesheet" href="css/contact.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">RAGHAV<span>.DEV</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="skills.html">Skills</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="live-clock-pill">
+          <span class="clock-dot"></span>
+          <span id="live-clock">10:47 PM IST</span>
+        </div>
+      </div>
+  </header>
+
+  <main class="contact-container">
+
+    <!-- HERO HEADER -->
+    <section class="contact-hero">
+      <div class="pill-badge">
+        <span class="code-icon">&lt;/&gt;</span> Start a Conversation
+      </div>
+
+      <h1>
+        Let’s Build <br />
+        <span class="accent">Something Memorable.</span>
+      </h1>
+
+      <p class="hero-desc">
+        Have an idea, project brief, or full-time frontend role? Use the interactive brief builder below or reach out
+        directly.
+      </p>
+    </section>
+
+    <!-- MAIN SPLIT: QUICK DISCOVERY TERMINAL + LIVE BRIEF SUMMARY -->
+    <section class="discovery-grid">
+
+      <!-- Left: Interactive Form Card -->
+      <div class="terminal-form-card">
+        <h2 class="card-heading">Quick Discovery Terminal &amp; Live Brief</h2>
+
+        <form id="briefForm" onsubmit="
+  event.preventDefault();
+  const btn = document.getElementById('dispatchBtn');
+  const status = document.getElementById('formStatusMsg');
+  const name = document.getElementById('clientName').value.trim();
+  const email = document.getElementById('clientEmail').value.trim();
+  const notes = document.getElementById('clientNotes').value.trim();
+  const type = document.querySelector('#typeGroup .active')?.dataset.value || 'Website Build';
+  const budget = document.querySelector('#budgetGroup .active')?.dataset.value || '₹15,000 - ₹35,000';
+  const timeline = document.querySelector('#timelineGroup .active')?.dataset.value || '2-4 Weeks';
+
+  btn.textContent = 'Sending Brief...';
+  btn.disabled = true;
+
+  fetch('https://web3forms.com', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      access_key: '039870ad-424c-473c-b18c-c6f681afc8b3',
+      subject: 'New Project Brief — RAGHAV.DEV',
+      name: name,
+      email: email,
+      scope: type,
+      budget: budget,
+      timeline: timeline,
+      message: notes
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      status.textContent = '✔ Brief sent directly to Raghav\'s Gmail!';
+      btn.textContent = 'Brief Sent ✔';
+      const msg = `New Project Brief — RAGHAV.DEV%0A%0AName: ${encodeURIComponent(name)}%0AScope: ${encodeURIComponent(type)}%0ABudget: ${encodeURIComponent(budget)}%0ATimeline: ${encodeURIComponent(timeline)}%0ADetails: ${encodeURIComponent(notes)}`;
+      window.open(`https://wa.me/917668279463?text=${msg}`);
+    } else {
+      status.textContent = 'Something went wrong. Please try again.';
+      btn.disabled = false;
+    }
+  });
+">
+          <!-- Step 1: What are we crafting? -->
+          <div class="form-group">
+            <label class="field-label">What are we crafting?</label>
+            <div class="pill-group" id="typeGroup">
+              <button type="button" class="choice-pill active" data-value="Website Build">Website Build</button>
+              <button type="button" class="choice-pill" data-value="UI/UX & Frontend">UI/UX &amp; Frontend</button>
+              <button type="button" class="choice-pill" data-value="Landing Page">Landing Page</button>
+              <button type="button" class="choice-pill" data-value="Full-Time / Contract">Full-Time / Contract</button>
+            </div>
+          </div>
+
+          <!-- Step 2: Estimated Scope & Budget -->
+          <!-- Step 2: Estimated Scope & Budget (with ₹ INR / $ USD Toggle) -->
+          <div class="form-group">
+            <div class="label-with-toggle">
+              <label class="field-label">Estimated Scope &amp; Budget</label>
+              <div class="currency-switch" id="currencySwitch">
+                <button type="button" class="curr-btn active" data-curr="INR">₹ INR</button>
+                <button type="button" class="curr-btn" data-curr="USD">$ USD</button>
+              </div>
+            </div>
+
+            <div class="pill-group" id="budgetGroup">
+              <button type="button" class="choice-pill" data-inr="< ₹15,000" data-usd="< $200"
+                data-value="< ₹15,000">&lt; ₹15,000</button>
+              <button type="button" class="choice-pill active" data-inr="₹15,000 - ₹35,000" data-usd="$200 - $500"
+                data-value="₹15,000 - ₹35,000">₹15,000 - ₹35,000</button>
+              <button type="button" class="choice-pill" data-inr="₹35,000 - ₹75,000" data-usd="$500 - $1,000"
+                data-value="₹35,000 - ₹75,000">₹35,000 - ₹75,000</button>
+              <button type="button" class="choice-pill" data-inr="₹75,000+" data-usd="$1,000+"
+                data-value="₹75,000+">₹75,000+</button>
+            </div>
+          </div>
+
+          <!-- Step 3: Project Timeline + Interactive Slider -->
+          <div class="form-group">
+            <label class="field-label">Project Timeline</label>
+            <div class="pill-group" id="timelineGroup">
+              <button type="button" class="choice-pill" data-index="0" data-value="1-2 Weeks">1-2 Weeks</button>
+              <button type="button" class="choice-pill active" data-index="1" data-value="2-4 Weeks">2-4 Weeks</button>
+              <button type="button" class="choice-pill" data-index="2" data-value="1-2 Months">1-2 Months</button>
+              <button type="button" class="choice-pill" data-index="3" data-value="Ongoing / Long Term">Ongoing / Long
+                Term</button>
+            </div>
+            <input type="range" id="timelineRange" class="timeline-slider" min="0" max="3" step="1" value="1"
+              aria-label="Timeline slider">
+          </div>
+
+          <!-- Step 4: Name & Email -->
+          <div class="input-row">
+            <div class="form-group">
+              <label for="clientName" class="field-label">Full Name</label>
+              <input type="text" id="clientName" placeholder="e.g. Aarav Sharma" required>
+            </div>
+            <div class="form-group">
+              <label for="clientEmail" class="field-label">Email Address</label>
+              <input type="email" id="clientEmail" placeholder="you@company.com" required>
+            </div>
+          </div>
+
+          <!-- Step 5: Project Details -->
+          <div class="form-group">
+            <label for="clientNotes" class="field-label">Project Details</label>
+            <textarea id="clientNotes" rows="3"
+              placeholder="Tell me briefly about your goals, reference sites, or timeline..." required></textarea>
+          </div>
+
+          <button type="submit" class="dispatch-btn" id="dispatchBtn">
+            Send Brief &amp; Initiate Project &rarr;
+          </button>
+
+          <p class="form-status-msg" id="formStatusMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <!-- Right: Dark Live Brief Summary Terminal -->
+      <aside class="live-summary-card">
+        <div class="summary-top">
+          <h3>Live Brief Summary</h3>
+          <span class="ready-pill" id="readyPill">&bull; READY TO DISPATCH</span>
+        </div>
+
+        <div class="json-window">
+          <div class="json-bar">
+            <span>brief_summary.json</span>
+            <button type="button" class="copy-json-btn" id="copyJsonBtn">Copy JSON</button>
+          </div>
+          <pre class="json-output"><code id="liveJsonCode">{
+"client": "Guest Visitor",
+"type": "Website Build",
+"currency": "INR (₹)",
+"budget": "₹15,000 - ₹35,000",
+"timeline": "2-4 Weeks",
+"engine": "HTML5, CSS Grid, React.js",
+"status": "Awaiting Transmission"
+}</code></pre>
+        </div>
+
+        <div class="summary-footer">
+          <div class="turnaround-row">
+            <span>Estimated Turnaround: <strong id="turnaroundText">2-4 Weeks</strong></span>
+            <span>99% Speed Target</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="briefProgress" style="width: 65%;"></div>
+          </div>
+          <p class="guarantee-note">Response guarantee: Within 12 hours</p>
+        </div>
+      </aside>
+
+    </section>
+
+    <!-- 3-CARD DIRECT DISPATCH, IST STATUS & SOCIAL CHANNELS -->
+    <section class="channels-grid">
+
+      <!-- Card 1: Direct Dispatch -->
+      <div class="channel-card">
+        <h4>Direct Dispatch</h4>
+        <div class="big-email">raghavbuilds.dev@gmail.com</div>
+        <p>Direct inquiries &amp; client briefs</p>
+        <div class="dispatch-actions">
+          <button type="button" class="btn-dark-sm" id="copyEmailBtn" data-email="raghav.dev@gmail.com">
+            Copy Email 📋
+          </button>
+          <a href="mailto:raghavbuilds.dev@gmail.com
+          " class="btn-outline-sm">Open Mail Client &#8599;</a>
+        </div>
+      </div>
+
+      <!-- Card 2: Live IST Status -->
+      <div class="channel-card status-card">
+        <h4>Roorkee, India &bull; Live IST Status</h4>
+        <div class="active-indicator">
+          <span class="pulse-green"></span>
+          <strong>Active &amp; Available</strong>
+        </div>
+        <ul class="status-meta">
+          <li>Timezone: UTC +5:30 (IST)</li>
+          <li>Current local time: <span id="card-ist-clock">10:40 PM IST</span></li>
+          <li>Remote Worldwide</li>
+        </ul>
+      </div>
+
+      <!-- Card 3: Social & Code Channels -->
+      <div class="channel-card">
+        <h4>Social &amp; Code Channels</h4>
+        <div class="mini-social-grid">
+          <a href="#" class="s-box">
+            <strong>GitHub</strong>
+            <span>@raghavdev</span>
+          </a>
+          <a href="#" class="s-box">
+            <strong>LinkedIn</strong>
+            <span>Raghav Dev</span>
+          </a>
+          <a href="#" class="s-box">
+            <strong>X</strong>
+            <span>@raghav_dev</span>
+          </a>
+          <a href="projects.html" class="s-box">
+            <strong>Projects</strong>
+            <span>Live Work &rarr;</span>
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- HOW WE COLLABORATE (3-STEP ROADMAP) -->
+    <section class="roadmap-section">
+      <span class="kicker">HOW WE COLLABORATE</span>
+
+      <div class="roadmap-steps">
+        <div class="step-item">
+          <div class="step-line"><span class="step-dot active"></span></div>
+          <h4>01 / Brief &amp; Scope</h4>
+          <p>Review goals, finalize technical stack, deliverables, and timeline.</p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-line"><span class="step-dot"></span></div>
+          <h4>02 / Interactive Prototype</h4>
+          <p>Develop responsive wireframes, component systems, and micro-interactions.</p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-line"><span class="step-dot"></span></div>
+          <h4>03 / Clean Launch</h4>
+          <p>Final optimizations, 99+ Lighthouse speed audit, and live deployment.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p><strong>RAGHAV.DEV</strong> &bull; Handcrafted with clean code, design systems, and purpose &bull; &copy; 2026
+      Raghav Dev</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

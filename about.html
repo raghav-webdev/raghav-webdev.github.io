@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Raghav.dev</title>
+  <link rel="stylesheet" href="css/about.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="index.html" class="logo">RAGHAV<span>.DEV</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <div class="live-clock-pill">
+        <span class="clock-dot"></span>
+        <span id="live-clock">10:47 PM IST</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT SECTION -->
+  <main class="about-section">
+    <!-- Left Column: Content -->
+    <div class="about-left">
+      <div class="pill-badge">
+        <span class="code-icon">&lt;/&gt;</span> About Me
+      </div>
+
+      <h2>
+        Crafting Modern <br />
+        Web Experiences <br />
+        For <span class="accent">Growing Brands.</span>
+      </h2>
+
+      <p class="bio-text">
+        Hi, I'm Raghav Dev, a frontend web developer focused on building responsive,
+        high-converting websites for brands, businesses, and creators. I specialize in
+        writing clean, maintainable code with modern layouts and interactive user experiences.
+      </p>
+
+      <!-- 3 Stat Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>100%</h3>
+          <p>Responsive Design</p>
+        </div>
+        <div class="stat-card">
+          <h3>Fast</h3>
+          <p>Performance Optimized</p>
+        </div>
+        <div class="stat-card">
+          <h3>Clean</h3>
+          <p>Semantic Code</p>
+        </div>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="btn-group">
+        <a href="#" class="btn-dark">Download CV &rarr;</a>
+        <a href="index.html#contact" class="btn-outline">Let's Connect &rarr;</a>
+      </div>
+    </div>
+
+    <!-- Right Column: Arch Image & Floating Card -->
+    <div class="about-right">
+      <div class="floating-badge">
+        <span class="badge-icon">&lt;/&gt;</span>
+        <div class="badge-divider"></div>
+        <div>
+          <strong>Clean Code</strong>
+          <span>Better Results</span>
+        </div>
+      </div>
+
+      <div class="arch-frame">
+        <img src="pictures/image.jpeg" alt="Raghav Dev Workspace">
+      </div>
+    </div>
+  </main>
+
+  <!-- INFINITE MARQUEE TICKER -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <span>FRONTEND ARCHITECTURE</span><i>✦</i>
+      <span>INTERACTIVE UI</span><i>✦</i>
+      <span>DESIGN SYSTEMS</span><i>✦</i>
+      <span>PERFORMANCE FIRST</span><i>✦</i>
+      <span>CLEAN CODE</span><i>✦</i>
+      <span>RESPONSIVE CRAFT</span><i>✦</i>
+      <span>PIXEL PERFECT</span><i>✦</i>
+      <span>FULL-STACK MINDSET</span><i>✦</i>
+      <!-- Duplicated for seamless loop -->
+      <span>FRONTEND ARCHITECTURE</span><i>✦</i>
+      <span>INTERACTIVE UI</span><i>✦</i>
+      <span>DESIGN SYSTEMS</span><i>✦</i>
+      <span>PERFORMANCE FIRST</span><i>✦</i>
+      <span>CLEAN CODE</span><i>✦</i>
+      <span>RESPONSIVE CRAFT</span><i>✦</i>
+      <span>PIXEL PERFECT</span><i>✦</i>
+      <span>FULL-STACK MINDSET</span><i>✦</i>
+    </div>
+  </div>
+
+  <main class="about-editorial">
+
+    <!-- CHAPTER 01: QUOTE + INTERACTIVE BEFORE/AFTER SLIDER -->
+    <section class="craft-split">
+      <div class="craft-copy">
+        <span class="kicker">CHAPTER 01 — THE CRAFT</span>
+        <h2>“Great interfaces feel effortless because every pixel has a purpose.”</h2>
+        <p>
+          I bridge the gap between design vision and performant production code—writing modular, accessible, and
+          ultra-fast frontend architecture that users love interacting with.
+        </p>
+      </div>
+
+      <!-- Interactive Before / After UI Comparison Card -->
+      <div class="compare-wrapper">
+        <div class="compare-header">
+          <span>Before / After UI Polish</span>
+          <span class="drag-hint">Drag slider ↔</span>
+        </div>
+        <div class="compare-box" id="compareBox">
+          <!-- AFTER LAYER (Polished UI) -->
+          <div class="compare-layer layer-after">
+            <div class="mock-card polished">
+              <span class="mock-pill">✨ Refined UI</span>
+              <h4>Modern Design System</h4>
+              <p>Balanced typography, smooth shadows &amp; clear hierarchy.</p>
+              <span class="mock-btn-dark">Explore →</span>
+            </div>
+          </div>
+
+          <!-- BEFORE LAYER (Wireframe UI) -->
+          <div class="compare-layer layer-before" id="beforeLayer">
+            <div class="mock-card wireframe">
+              <span class="mock-pill-raw">[RAW WIREFRAME]</span>
+              <h4>Basic Unstyled Layout</h4>
+              <p>Default spacing, flat borders, zero visual hierarchy.</p>
+              <span class="mock-btn-raw">Button</span>
+            </div>
+          </div>
+
+          <!-- Draggable Handle -->
+          <div class="compare-handle" id="compareHandle">
+            <span>&lt;|&gt;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE SYSTEM: PROCESS & TOOLING BENTO GRID -->
+    <section class="system-section">
+      <div class="section-top">
+        <div>
+          <span class="kicker">THE SYSTEM</span>
+          <h2>A Glimpse Into My Process &amp; Tooling</h2>
+        </div>
+        <span class="est-tag">EST. 2021</span>
+      </div>
+
+      <div class="system-bento">
+        <!-- Left: Interactive Code & Live Preview Card -->
+        <div class="code-card">
+          <div class="code-card-bar">
+            <div class="window-dots"><span></span><span></span><span></span></div>
+            <div class="code-tabs">
+              <button class="c-tab active" data-ctab="jsx">raghav.jsx</button>
+              <button class="c-tab" data-ctab="css">styles.css</button>
+              <button class="c-tab" data-ctab="preview">Live Preview</button>
+            </div>
+          </div>
+
+          <div class="code-body">
+            <pre class="c-panel active" id="cpanel-jsx"><code><span class="kw">export default function</span> <span class="fn">HeroCard</span>() {
+  <span class="kw">return</span> (
+    &lt;<span class="tag">section</span> <span class="attr">className</span>=<span class="str">"bento-hero"</span>&gt;
+      &lt;<span class="tag">h1</span>&gt;Fast, Clean &amp; Scalable&lt;/<span class="tag">h1</span>&gt;
+      &lt;<span class="tag">Button</span> <span class="attr">variant</span>=<span class="str">"primary"</span>&gt;Let's Connect&lt;/<span class="tag">Button</span>&gt;
+    &lt;/<span class="tag">section</span>&gt;
+  );
+}</code></pre>
+
+            <pre class="c-panel" id="cpanel-css"><code><span class="tag">.bento-hero</span> {
+  <span class="attr">background</span>: <span class="str">#FAF7F2</span>;
+  <span class="attr">border-radius</span>: <span class="str">20px</span>;
+  <span class="attr">transition</span>: <span class="str">transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1)</span>;
+}</code></pre>
+
+            <div class="c-panel preview-box" id="cpanel-preview">
+              <div class="live-mini-widget">
+                <strong>Fast, Clean &amp; Scalable</strong>
+                <button type="button" onclick="this.textContent='Connected ✓'">Let's Connect</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-footer">
+            <span>● Semantic HTML + Modular CSS</span>
+            <span class="render-badge">Component Render: 0.8ms</span>
+          </div>
+        </div>
+
+        <!-- Right: 3 Micro Bento Cards -->
+        <div class="micro-grid">
+          <!-- Lighthouse 99% Gauge Card -->
+          <div class="bento-tile gauge-tile">
+            <div class="gauge-ring">
+              <svg viewBox="0 0 100 100">
+                <circle class="g-bg" cx="50" cy="50" r="42"></circle>
+                <circle class="g-fg" cx="50" cy="50" r="42"></circle>
+              </svg>
+              <span class="gauge-val">99%</span>
+            </div>
+            <h4>99+ Lighthouse Score</h4>
+            <p>Optimized assets &amp; sub-second interaction time.</p>
+          </div>
+
+          <!-- Live IST Clock Card -->
+          <div class="bento-tile clock-tile">
+            <span class="tile-label">Roorkee, India • IST Live</span>
+            <div class="live-clock" id="istClock">12:48 PM</div>
+            <div class="avail-status">
+              <span class="green-dot"></span> Open to Freelance &amp; Roles
+            </div>
+          </div>
+
+          <!-- Core Philosophy Card -->
+          <div class="bento-tile philosophy-tile">
+            <h4>My Core Philosophy</h4>
+            <ul>
+              <li><span>01</span> Accessibility First (WCAG 2.1)</li>
+              <li><span>02</span> Performance-Driven Architecture</li>
+              <li><span>03</span> Scalable Design Tokens</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & MILESTONES ACCORDION -->
+    <section class="milestones-section">
+      <span class="kicker">EXPERIENCE</span>
+      <h2>Selected Impact &amp; Milestones</h2>
+
+      <div class="accordion-list">
+        <div class="acc-item open">
+          <button class="acc-header" type="button">
+            <span class="acc-year">2025 — Present</span>
+            <span class="acc-title">Frontend Web Developer • Freelance &amp; Brands</span>
+            <span class="acc-metric">+45% Speed</span>
+          </button>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-header" type="button">
+            <span class="acc-year">2024</span>
+            <span class="acc-title">UI Engineer &amp; Responsive Design Specialist</span>
+            <span class="acc-metric">99/100 Score</span>
+          </button>
+          <div class="acc-body">
+            <p>Converted complex Figma wireframes into pixel-accurate, mobile-first layouts with fluid CSS Grid/Flexbox
+              architecture and smooth micro-interactions.</p>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-header" type="button">
+            <span class="acc-year">2023</span>
+            <span class="acc-title">Frontend Builder &amp; Open Source Learner</span>
+            <span class="acc-metric">25+ Projects</span>
+          </button>
+          <div class="acc-body">
+            <p>Built reusable component libraries, e-commerce interfaces, and custom JavaScript widgets focused on
+              usability and fast load times.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DARK FLAGSHIP CTA FOOTER -->
+    <section class="flagship-cta">
+      <h2>Ready to craft your next digital flagship?</h2>
+      <p>Let’s turn your vision into a modern, high-converting digital experience. Currently accepting projects.</p>
+      <div class="cta-buttons">
+        <a href="contact.html" class="btn-cream">Start a Project →</a>
+        <a href="#" class="btn-outline-light">Download Resume (PDF)</a>
+      </div>
+      <div class="cta-meta">
+        <span>raghavbuilds.dev@gmail.com</span> • <span>Based in India</span> • <span>Remote Worldwide</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
