@@ -670,11 +670,27 @@ body {
   color: #9E988E;
 }
 
-@media (max-width: 920px) {
+/* Default styles (Mobile first: under 576px) */
 
-  .skills-hero,
-  .inspector-grid,
-  .benchmarks-grid {
-    grid-template-columns: 1fr;
+/* Small devices (Landscape phones, 576px and up) */
+@media (min-width: 576px) {
+  
+}
+
+/* Medium devices (Tablets, 768px and up) */
+@media (min-width: 768px) {
+  .two-column {
+    display: flex;
+    gap: 2rem;
   }
+}
+
+/* Large devices (Laptops & Desktops, 992px and up) */
+@media (min-width: 992px) {
+  
+}
+
+/* Extra large devices (Wide monitors, 1200px and up) */
+@media (min-width: 1200px) {
+  
 }
