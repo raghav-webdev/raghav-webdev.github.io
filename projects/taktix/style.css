@@ -714,3 +714,29 @@ textarea {
   padding-top: 1rem;
   border-top: 1px solid var(--border);
 }
+
+
+/* Default styles (Mobile first: under 576px) */
+
+/* Small devices (Landscape phones, 576px and up) */
+@media (min-width: 576px) {
+  
+}
+
+/* Medium devices (Tablets, 768px and up) */
+@media (min-width: 768px) {
+  .two-column {
+    display: flex;
+    gap: 2rem;
+  }
+}
+
+/* Large devices (Laptops & Desktops, 992px and up) */
+@media (min-width: 992px) {
+  
+}
+
+/* Extra large devices (Wide monitors, 1200px and up) */
+@media (min-width: 1200px) {
+  
+}
