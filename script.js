@@ -246,395 +246,45 @@ document.addEventListener("DOMContentLoaded", () => {
       projectCards.forEach((card) => {
         const matches = filterValue === "all" || card.getAttribute("data-category") === filterValue;
 
-        if (matches) {
-          visibleCount++;
-          card.classList.remove("hidden");
-          card.style.animation = "none";
-          card.offsetHeight;
-          card.style.animation = "cardFadeIn 0.35s ease forwards";
-        } else {
-          card.classList.add("hidden");
-        }
-      });
-
-      if (sectionDivider) {
-        const label = button.textContent.trim().toUpperCase();
-        const countStr = String(visibleCount).padStart(2, "0");
-        sectionDivider.textContent = `INDEX // ${label} (${countStr} ITEMS)`;
-      }
-
-      if (sectionDivider && filterValue !== "all") {
-        sectionDivider.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    });
-  });
-
-  // 7. Live Preview & Source Code Modal
-
-  const modal = document.getElementById("project-modal");
-  const modalClose = document.getElementById("modal-close");
-  const modalTag = document.getElementById("modal-tag");
-  const modalTitle = document.getElementById("modal-title");
-  const modalDesc = document.getElementById("modal-desc");
-  const modalTech = document.getElementById("modal-tech");
-  const modalBody = document.getElementById("modal-body");
-
-  function openModal(type, card) {
-    if (!modal) return;
-    const title = card.querySelector(".project-title")?.textContent || "Project";
-    const desc = card.querySelector(".project-desc")?.textContent || "";
-    const tags = card.querySelector(".tech-tags")?.innerHTML || "";
-
-    modalTitle.textContent = title;
-    modalDesc.textContent = desc;
-    modalTech.innerHTML = tags;
-
-    if (type === "preview") {
-      modalTag.textContent = "LIVE INTERACTIVE DEMO";
-      modalBody.innerHTML = `
-        <div class="demo-screen">
-          <p><strong>Status:</strong> Ready for Deployment</p>
-          <p>Add your live Netlify or GitHub Pages URL inside <code>href="..."</code> on this button to launch the full site in a new tab.</p>
-        </div>
-      `;
-    } else {
-      modalTag.textContent = "SOURCE CODE STRUCTURE";
-      modalBody.innerHTML = `
-        <pre class="code-snippet"><code>&lt;!-- Clean Semantic Architecture --&gt;
-&lt;section class="project-wrapper"&gt;
-  &lt;header&gt;${title}&lt;/header&gt;
-  &lt;main&gt;Responsive Grid + Vanilla JS&lt;/main&gt;
-&lt;/section&gt;</code></pre>
-      `;
-    }
-
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
-  }
-
-  function closeModal() {
-    if (!modal) return;
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
-  }
-
-  document.querySelectorAll(".project-card").forEach((card) => {
-    const previewBtn = card.querySelector(".btn-primary");
-    const codeBtn = card.querySelector(".btn-secondary");
-
-    if (previewBtn) {
-      previewBtn.addEventListener("click", (e) => {
-        if (previewBtn.getAttribute("href") === "#") {
-          e.preventDefault();
-          openModal("preview", card);
-        }
-      });
-    }
-
-    if (codeBtn) {
-      codeBtn.addEventListener("click", (e) => {
-        if (codeBtn.getAttribute("href") === "#") {
-          e.preventDefault();
-          openModal("code", card);
-        }
-      });
-    }
-  });
-
-  if (modalClose) modalClose.addEventListener("click", closeModal);
-  if (modal) {
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeModal();
-    });
-  }
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modal?.classList.contains("open")) closeModal();
-  });
+                           playSubtleTick(640);
+setTimeout(() => {
+card.style.transform = "rotateX(0deg) rotateY(0deg)";
+onComplete();
+}, 180);
+}
+}, 20);
+}
+// 1. Initial Page Load (Exit Reveal)
+runStudioTransition("WELCOME", () => {
+loader.classList.remove("is-loading");
 });
-
-
-
-document.addEventListener('DOMContentLoaded', () => {
-  // 1. Live IST Clock (Navbar + Status Card)
-  const navClock = document.getElementById('live-clock');
-  const cardClock = document.getElementById('card-ist-clock');
-
-  const updateIST = () => {
-    const now = new Date();
-    const timeStr = now.toLocaleTimeString('en-IN', {
-      timeZone: 'Asia/Kolkata',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: true
-    }).toUpperCase();
-
-    if (navClock) navClock.textContent = `${timeStr} IST`;
-    if (cardClock) cardClock.textContent = `${timeStr} IST`;
-  };
-  updateIST();
-  setInterval(updateIST, 15000);
-
-  // 2. Live Brief Builder State (Defaults to ₹ INR)
-  const briefState = {
-    client: 'Guest Visitor',
-    type: 'Website Build',
-    currency: 'INR (₹)',
-    budget: '₹15,000 - ₹35,000',
-    timeline: '2-4 Weeks',
-    engine: 'HTML5, CSS Grid, React.js',
-    status: 'Awaiting Transmission'
-  };
-
-  const jsonOutput = document.getElementById('liveJsonCode');
-  const turnaroundText = document.getElementById('turnaroundText');
-  const progressFill = document.getElementById('briefProgress');
-
-  const renderBrief = () => {
-    if (jsonOutput) {
-      jsonOutput.textContent = JSON.stringify(briefState, null, 2);
-    }
-    if (turnaroundText) {
-      turnaroundText.textContent = briefState.timeline;
-    }
-  };
-
-  // Currency Toggle (₹ INR <-> $ USD)
-  const currBtns = document.querySelectorAll('.curr-btn');
-  const budgetPills = document.querySelectorAll('#budgetGroup .choice-pill');
-
-  currBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      currBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const mode = btn.dataset.curr; // 'INR' or 'USD'
-      briefState.currency = mode === 'INR' ? 'INR (₹)' : 'USD ($)';
-
-      budgetPills.forEach(pill => {
-        const label = mode === 'INR' ? pill.dataset.inr : pill.dataset.usd;
-        pill.textContent = label;
-        pill.dataset.value = label;
-        if (pill.classList.contains('active')) {
-          briefState.budget = label;
-        }
-      });
-
-      renderBrief();
-    });
-  });
-
-  // Pill Selector Helper
-  const bindPillGroup = (groupId, stateKey) => {
-    const group = document.getElementById(groupId);
-    if (!group) return;
-    const pills = group.querySelectorAll('.choice-pill');
-
-    pills.forEach(pill => {
-      pill.addEventListener('click', () => {
-        pills.forEach(p => p.classList.remove('active'));
-        pill.classList.add('active');
-        briefState[stateKey] = pill.dataset.value;
-
-        if (stateKey === 'timeline' && pill.dataset.index !== undefined) {
-          const slider = document.getElementById('timelineRange');
-          if (slider) slider.value = pill.dataset.index;
-        }
-        renderBrief();
-      });
-    });
-  };
-
-  bindPillGroup('typeGroup', 'type');
-  bindPillGroup('budgetGroup', 'budget');
-  bindPillGroup('timelineGroup', 'timeline');
-
-  // Timeline Slider Sync
-  const timelineSlider = document.getElementById('timelineRange');
-  const timelineValues = ['1-2 Weeks', '2-4 Weeks', '1-2 Months', 'Ongoing / Long Term'];
-
-  if (timelineSlider) {
-    timelineSlider.addEventListener('input', (e) => {
-      const idx = Number(e.target.value);
-      briefState.timeline = timelineValues[idx];
-
-      const tPills = document.querySelectorAll('#timelineGroup .choice-pill');
-      tPills.forEach((p, i) => p.classList.toggle('active', i === idx));
-      renderBrief();
-    });
-  }
-
-  // Live Name Input Sync + Progress Bar
-  const clientNameInput = document.getElementById('clientName');
-  const clientEmailInput = document.getElementById('clientEmail');
-  const clientNotesInput = document.getElementById('clientNotes');
-
-  const updateCompleteness = () => {
-    let score = 40;
-    if (clientNameInput?.value.trim()) score += 20;
-    if (clientEmailInput?.value.trim()) score += 20;
-    if (clientNotesInput?.value.trim()) score += 20;
-    if (progressFill) progressFill.style.width = `${score}%`;
-  };
-
-  if (clientNameInput) {
-    clientNameInput.addEventListener('input', (e) => {
-      briefState.client = e.target.value.trim() || 'Guest Visitor';
-      renderBrief();
-      updateCompleteness();
-    });
-  }
-  clientEmailInput?.addEventListener('input', updateCompleteness);
-  clientNotesInput?.addEventListener('input', updateCompleteness);
-
-  // 3. Copy Email & Copy JSON Buttons
-  const copyEmailBtn = document.getElementById('copyEmailBtn');
-  if (copyEmailBtn) {
-    copyEmailBtn.addEventListener('click', () => {
-      navigator.clipboard?.writeText(copyEmailBtn.dataset.email);
-      copyEmailBtn.textContent = 'Copied! ✓';
-      setTimeout(() => (copyEmailBtn.textContent = 'Copy Email 📋'), 2000);
-    });
-  }
-
-  const copyJsonBtn = document.getElementById('copyJsonBtn');
-  if (copyJsonBtn && jsonOutput) {
-    copyJsonBtn.addEventListener('click', () => {
-      navigator.clipboard?.writeText(jsonOutput.textContent);
-      copyJsonBtn.textContent = 'Copied ✓';
-      setTimeout(() => (copyJsonBtn.textContent = 'Copy JSON'), 2000);
-    });
-  }
-
-  // 4. Form Submit Handler
-  const briefForm = document.getElementById('briefForm');
-  const statusMsg = document.getElementById('formStatusMsg');
-  const readyPill = document.getElementById('readyPill');
-  
+// 2. Har Button aur Link Click Par
+document.querySelectorAll("a[href], button[data-url]").forEach(btn => {
+btn.addEventListener("click", function (e) {
+const target = this.getAttribute("href") || this.getAttribute("data-url");
+if (!target || target.startsWith("http") || target.startsWith("mailto:")) return;
+e.preventDefault();
+playSubtleTick(440);
+const label = this.textContent.replace("→", "").replace("▶", "").trim() || "SECTION";
+if (target.startsWith("#")) {
+const sec = document.querySelector(target);
+if (!sec) return;
+runStudioTransition(label, () => {
+sec.scrollIntoView({ behavior: "instant" });
+loader.classList.remove("is-loading");
 });
-
-
-
-
-
-
-
-document.addEventListener("DOMContentLoaded", () => {
-  const loader = document.getElementById("studio-loader");
-  const card = document.getElementById("loader-card-clean");
-  const glow = document.getElementById("loader-glow");
-  const routeText = document.getElementById("loader-route");
-  const pctText = document.getElementById("loader-pct");
-  const scrambleEl = document.getElementById("loader-scramble");
-  const fillBar = document.getElementById("sleek-fill");
-
-  // Subtle Luxury Sound Tick (Web Audio API)
-  function playSubtleTick(freq = 520) {
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      const ctx = new AudioCtx();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(freq * 1.3, ctx.currentTime + 0.09);
-      gain.gain.setValueAtTime(0.025, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.09);
-    } catch (e) { }
-  }
-
-  // Mouse Spotlight + Subtle 3D Tilt
-  window.addEventListener("mousemove", (e) => {
-    if (!loader.classList.contains("is-loading")) return;
-    glow.style.left = `${e.clientX}px`;
-    glow.style.top = `${e.clientY}px`;
-
-    const rx = (window.innerHeight / 2 - e.clientY) / 35;
-    const ry = (e.clientX - window.innerWidth / 2) / 35;
-    card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
-  });
-
-  // Scramble Effect
-  function scrambleText(el, finalStr) {
-    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/#";
-    let step = 0;
-    const iv = setInterval(() => {
-      el.textContent = finalStr
-        .split("")
-        .map((c, i) => (i < step ? finalStr[i] : chars[Math.floor(Math.random() * chars.length)]))
-        .join("");
-      if (step >= finalStr.length) clearInterval(iv);
-      step += 0.5;
-    }, 20);
-  }
-
-  // Main Transition Runner
-  function runStudioTransition(routeName, onComplete) {
-    loader.classList.add("is-loading");
-    routeText.textContent = `// ${routeName.toUpperCase()}`;
-    scrambleText(scrambleEl, "<RAGHAV DEV />");
-
-    let pct = 0;
-    fillBar.style.width = "0%";
-    pctText.textContent = "00%";
-
-    const timer = setInterval(() => {
-      pct += 4;
-      if (pct > 100) pct = 100;
-
-      fillBar.style.width = `${pct}%`;
-      pctText.textContent = pct < 10 ? `0${pct}%` : `${pct}%`;
-
-      if (pct >= 100) {
-        clearInterval(timer);
-        playSubtleTick(640);
-        setTimeout(() => {
-          card.style.transform = "rotateX(0deg) rotateY(0deg)";
-          onComplete();
-        }, 180);
-      }
-    }, 20);
-  }
-
-  // 1. Initial Page Load (Exit Reveal)
-  runStudioTransition("WELCOME", () => {
-    loader.classList.remove("is-loading");
-  });
-
-  // 2. Har Button aur Link Click Par
-  document.querySelectorAll("a[href], button[data-url]").forEach(btn => {
-    btn.addEventListener("click", function (e) {
-      const target = this.getAttribute("href") || this.getAttribute("data-url");
-      if (!target || target.startsWith("http") || target.startsWith("mailto:")) return;
-
-      e.preventDefault();
-      playSubtleTick(440);
-
-      const label = this.textContent.replace("→", "").replace("▶", "").trim() || "SECTION";
-
-      if (target.startsWith("#")) {
-        const sec = document.querySelector(target);
-        if (!sec) return;
-
-        runStudioTransition(label, () => {
-          sec.scrollIntoView({ behavior: "instant" });
-          loader.classList.remove("is-loading");
-        });
-      } else {
-        runStudioTransition(label, () => {
-          window.location.href = target;
-        });
-      }
-    });
-  });
+} else {
+runStudioTransition(label, () => {
+window.location.href = target;
 });
-
+}
+});
+});
+});
 // Back button cache fix
 window.addEventListener("pageshow", (e) => {
-  if (e.persisted) {
-    document.getElementById("studio-loader").classList.remove("is-loading");
-  }
+if (e.persisted) {
+const loader = document.getElementById("studio-loader");
+if (loader) loader.classList.remove("is-loading");
+}
 });
