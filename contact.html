@@ -76,7 +76,7 @@
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify({
       access_key: '039870ad-424c-473c-b18c-c6f681afc8b3',
-      subject: 'New Project Brief — https://raghav-web.github.io',
+      subject: 'New Project Brief — https://github.io',
       name: name,
       email: email,
       scope: type,
@@ -90,14 +90,13 @@
     if (data.success) {
       status.textContent = '✔ Brief sent directly to Raghav\'s Gmail!';
       btn.textContent = 'Brief Sent ✔';
-      const msg = `New Project Brief — https://raghav-webdev.github.io/%0A%0AName: ${encodeURIComponent(name)}%0AScope: ${encodeURIComponent(type)}%0ABudget: ${encodeURIComponent(budget)}%0ATimeline: ${encodeURIComponent(timeline)}%0ADetails: ${encodeURIComponent(notes)}`;
+      const msg = `New Project Brief — https://github.io: ${encodeURIComponent(name)}%0AScope: ${encodeURIComponent(type)}%0ABudget: ${encodeURIComponent(budget)}%0ATimeline: ${encodeURIComponent(timeline)}%0ADetails: ${encodeURIComponent(notes)}`;
       window.open(`https://wa.me/917668279463?text=${msg}`);
     } else {
       status.textContent = 'Something went wrong. Please try again.';
       btn.disabled = false;
     }
-  });
-">
+  });">
           <!-- Step 1: What are we crafting? -->
           <div class="form-group">
             <label class="field-label">What are we crafting?</label>
