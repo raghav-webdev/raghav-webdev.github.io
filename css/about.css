@@ -997,20 +997,27 @@ h2 {
   color: #9E988E;
 }
 
-/* Responsive */
-@media (max-width: 900px) {
+/* Default styles (Mobile first: under 576px) */
 
-  .craft-split,
-  .system-bento {
-    grid-template-columns: 1fr;
-  }
+/* Small devices (Landscape phones, 576px and up) */
+@media (min-width: 576px) {
+  
+}
 
-  .acc-header {
-    grid-template-columns: 1fr;
-    gap: 0.25rem;
+/* Medium devices (Tablets, 768px and up) */
+@media (min-width: 768px) {
+  .two-column {
+    display: flex;
+    gap: 2rem;
   }
+}
 
-  .acc-metric {
-    text-align: left;
-  }
+/* Large devices (Laptops & Desktops, 992px and up) */
+@media (min-width: 992px) {
+  
+}
+
+/* Extra large devices (Wide monitors, 1200px and up) */
+@media (min-width: 1200px) {
+  
 }
