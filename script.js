@@ -246,45 +246,126 @@ document.addEventListener("DOMContentLoaded", () => {
       projectCards.forEach((card) => {
         const matches = filterValue === "all" || card.getAttribute("data-category") === filterValue;
 
-                           playSubtleTick(640);
-setTimeout(() => {
-card.style.transform = "rotateX(0deg) rotateY(0deg)";
-onComplete();
-}, 180);
-}
-}, 20);
-}
-// 1. Initial Page Load (Exit Reveal)
-runStudioTransition("WELCOME", () => {
-loader.classList.remove("is-loading");
+                         document.addEventListener("DOMContentLoaded", () => {
+  const loader = document.getElementById("studio-loader");
+  const card = document.getElementById("loader-card-clean");
+  const glow = document.getElementById("loader-glow");
+  const routeText = document.getElementById("loader-route");
+  const pctText = document.getElementById("loader-pct");
+  const scrambleEl = document.getElementById("loader-scramble");
+  const fillBar = document.getElementById("sleek-fill");
+
+  if (!loader) return;
+
+  // Subtle Luxury Sound Tick (Web Audio API)
+  function playSubtleTick(freq = 520) {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.3, ctx.currentTime + 0.09);
+      gain.gain.setValueAtTime(0.025, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.09);
+    } catch (e) {}
+  }
+
+  // Mouse Spotlight + Subtle 3D Tilt
+  window.addEventListener("mousemove", (e) => {
+    if (!loader.classList.contains("is-loading")) return;
+    glow.style.left = `${e.clientX}px`;
+    glow.style.top = `${e.clientY}px`;
+
+    const rx = (window.innerHeight / 2 - e.clientY) / 35;
+    const ry = (e.clientX - window.innerWidth / 2) / 35;
+    card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+  });
+
+  // Scramble Effect
+  function scrambleText(el, finalStr) {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/#";
+    let step = 0;
+    const iv = setInterval(() => {
+      el.textContent = finalStr
+        .split("")
+        .map((c, i) => (i < step ? finalStr[i] : chars[Math.floor(Math.random() * chars.length)]))
+        .join("");
+      if (step >= finalStr.length) clearInterval(iv);
+      step += 0.5;
+    }, 20);
+  }
+
+  // Main Transition Runner
+  function runStudioTransition(routeName, onComplete) {
+    loader.classList.add("is-loading");
+    routeText.textContent = `// ${routeName.toUpperCase()}`;
+    scrambleText(scrambleEl, "<RAGHAV DEV />");
+
+    let pct = 0;
+    fillBar.style.width = "0%";
+    pctText.textContent = "00%";
+
+    const timer = setInterval(() => {
+      pct += 4;
+      if (pct > 100) pct = 100;
+
+      fillBar.style.width = `${pct}%`;
+      pctText.textContent = pct < 10 ? `0${pct}%` : `${pct}%`;
+
+      if (pct >= 100) {
+        clearInterval(timer);
+        playSubtleTick(640);
+        setTimeout(() => {
+          card.style.transform = "rotateX(0deg) rotateY(0deg)";
+          onComplete();
+        }, 180);
+      }
+    }, 20);
+  }
+
+  // 1. Initial Page Load (Exit Reveal)
+  runStudioTransition("WELCOME", () => {
+    loader.classList.remove("is-loading");
+  });
+
+  // 2. Har Button aur Link Click Par
+  document.querySelectorAll("a[href], button[data-url]").forEach((btn) => {
+    btn.addEventListener("click", function (e) {
+      const target = this.getAttribute("href") || this.getAttribute("data-url");
+      if (!target || target.startsWith("http") || target.startsWith("mailto:") || target === "#") return;
+
+      e.preventDefault();
+      playSubtleTick(440);
+
+      const label = this.textContent.replace("→", "").replace("▶", "").trim() || "SECTION";
+
+      if (target.startsWith("#")) {
+        const sec = document.querySelector(target);
+        if (!sec) return;
+
+        runStudioTransition(label, () => {
+          sec.scrollIntoView({ behavior: "instant" });
+          loader.classList.remove("is-loading");
+        });
+      } else {
+        runStudioTransition(label, () => {
+          window.location.href = target;
+        });
+      }
+    });
+  });
 });
-// 2. Har Button aur Link Click Par
-document.querySelectorAll("a[href], button[data-url]").forEach(btn => {
-btn.addEventListener("click", function (e) {
-const target = this.getAttribute("href") || this.getAttribute("data-url");
-if (!target || target.startsWith("http") || target.startsWith("mailto:")) return;
-e.preventDefault();
-playSubtleTick(440);
-const label = this.textContent.replace("→", "").replace("▶", "").trim() || "SECTION";
-if (target.startsWith("#")) {
-const sec = document.querySelector(target);
-if (!sec) return;
-runStudioTransition(label, () => {
-sec.scrollIntoView({ behavior: "instant" });
-loader.classList.remove("is-loading");
-});
-} else {
-runStudioTransition(label, () => {
-window.location.href = target;
-});
-}
-});
-});
-});
+
 // Back button cache fix
 window.addEventListener("pageshow", (e) => {
-if (e.persisted) {
-const loader = document.getElementById("studio-loader");
-if (loader) loader.classList.remove("is-loading");
-}
+  if (e.persisted) {
+    const loader = document.getElementById("studio-loader");
+    if (loader) loader.classList.remove("is-loading");
+  }
 });
