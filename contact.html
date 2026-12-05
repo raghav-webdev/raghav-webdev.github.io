@@ -91,7 +91,7 @@
       status.textContent = '✔ Brief sent directly to Raghav\'s Gmail!';
       btn.textContent = 'Brief Sent ✔';
       const msg = `New Project Brief — https://raghav-web.github.io: ${encodeURIComponent(name)}%0AScope: ${encodeURIComponent(type)}%0ABudget: ${encodeURIComponent(budget)}%0ATimeline: ${encodeURIComponent(timeline)}%0ADetails: ${encodeURIComponent(notes)}`;
-      window.open(`https://wa.me/917668279463?text={msg}`);
+      window.open(`https://wa.me/917668279463?text=${msg}`);
     } else {
       status.textContent = 'Something went wrong. Please try again.';
       btn.disabled = false;
