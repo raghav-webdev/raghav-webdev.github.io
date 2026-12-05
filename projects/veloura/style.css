@@ -1467,28 +1467,28 @@ body {
   }
 }
 
-@media (max-width: 720px) {
-  .nav-links {
-    display: none;
-  }
 
-  .navbar {
-    grid-template-columns: auto 1fr;
-  }
+/* Default styles (Mobile first: under 576px) */
 
-  .bento-grid {
-    grid-template-columns: 1fr;
-  }
+/* Small devices (Landscape phones, 576px and up) */
+@media (min-width: 576px) {
+  
+}
 
-  .material-stage {
-    grid-template-columns: 1fr;
-    text-align: center;
-    justify-items: center;
+/* Medium devices (Tablets, 768px and up) */
+@media (min-width: 768px) {
+  .two-column {
+    display: flex;
+    gap: 2rem;
   }
+}
 
-  .announcement-bar {
-    flex-direction: column;
-    gap: 8px;
-    text-align: center;
-  }
+/* Large devices (Laptops & Desktops, 992px and up) */
+@media (min-width: 992px) {
+  
+}
+
+/* Extra large devices (Wide monitors, 1200px and up) */
+@media (min-width: 1200px) {
+  
 }
