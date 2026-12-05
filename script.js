@@ -557,20 +557,24 @@ document.addEventListener("DOMContentLoaded", () => {
       osc.stop(ctx.currentTime + 0.09);
     } catch (e) { }
   }
-
-  // Mouse Spotlight + Subtle 3D Tilt
+// Mouse Spotlight + Subtle 3D Tilt
   window.addEventListener("mousemove", (e) => {
-    if (!loader.classList.contains("is-loading")) return;
-    glow.style.left = `${e.clientX}px`;
-    glow.style.top = `${e.clientY}px`;
+    if (!loader || !loader.classList.contains("is-loading")) return;
+    if (glow) {
+      glow.style.left = `${e.clientX}px`;
+      glow.style.top = `${e.clientY}px`;
+    }
 
-    const rx = (window.innerHeight / 2 - e.clientY) / 35;
-    const ry = (e.clientX - window.innerWidth / 2) / 35;
-    card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+    if (card) {
+      const rx = (window.innerHeight / 2 - e.clientY) / 35;
+      const ry = (e.clientX - window.innerWidth / 2) / 35;
+      card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+    }
   });
 
   // Scramble Effect
   function scrambleText(el, finalStr) {
+    if (!el) return;
     const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/#";
     let step = 0;
     const iv = setInterval(() => {
@@ -585,16 +589,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Main Transition Runner
   function runStudioTransition(routeName, onComplete) {
+    if (!loader) {
+      if (typeof onComplete === "function") onComplete();
+      return;
+    }
     loader.classList.add("is-loading");
-    routeText.textContent = `// ${routeName.toUpperCase()}`;
+    if (routeText) routeText.textContent = `// ${routeName.toUpperCase()}`;
     scrambleText(scrambleEl, "<RAGHAV DEV />");
 
     let pct = 0;
-    fillBar.style.width = "0%";
-    pctText.textContent = "00%";
+    if (fillBar) fillBar.style.width = "0%";
+    if (pctText) pctText.textContent = "00%";
 
-    const timer = setInterval(() => {
-      pct += 4;
+    const timer = setInterval(() => {      pct += 4;
       if (pct > 100) pct = 100;
 
       fillBar.style.width = `${pct}%`;
