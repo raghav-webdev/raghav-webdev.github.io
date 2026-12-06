@@ -743,27 +743,715 @@ body {
   transform: translateY(0);
 }
 
-/* Default styles (Mobile first: under 576px) */
+/* =========================================
+   RESPONSIVE MEDIA QUERIES (AURA ROAST)
+   ========================================= */
 
-/* Small devices (Landscape phones, 576px and up) */
-@media (min-width: 576px) {
-  
-}
+/* --- Tablet & Small Laptops (max-width: 992px) --- */
+@media (max-width: 992px) {
+  .container {
+    padding-inline: 24px;
+  }
 
-/* Medium devices (Tablets, 768px and up) */
-@media (min-width: 768px) {
-  .two-column {
-    display: flex;
-    gap: 2rem;
+  /* Hero Grid: Stack content and featured coffee card */
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .hero-content p {
+    margin-inline: auto;
+  }
+
+  .hero-actions,
+  .hero-stats {
+    justify-content: center;
+  }
+
+  .coffee-card {
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  /* Philosophy Pillars: 2 columns on tablet */
+  .pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  /* Reservation & Visit Info: Stack vertically */
+  .reserve-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
   }
 }
 
-/* Large devices (Laptops & Desktops, 992px and up) */
-@media (min-width: 992px) {
-  
+/* --- Mobile Devices (max-width: 768px) --- */
+@media (max-width: 768px) {
+  /* Sticky Navbar & Hamburger Dropdown */
+  .nav-inner {
+    position: relative;
+    padding-inline: 20px;
+  }
+
+  .menu-toggle {
+    display: block;
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    cursor: pointer;
+    color: inherit;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #faf7f2; /* Match your navbar background */
+    padding: 20px;
+    gap: 16px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+    text-align: center;
+  }
+
+  /* Toggle this class via JS on #menuToggle click */
+  .nav-links.active,
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links .btn-sm {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Fluid Section & Hero Spacing */
+  .section {
+    padding-block: 60px;
+  }
+
+  .hero {
+    padding-top: 100px;
+    padding-bottom: 60px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2rem, 8vw, 2.6rem);
+    line-height: 1.15;
+  }
+
+  /* Hero CTA Buttons */
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 340px;
+    margin-inline: auto;
+    gap: 12px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Hero Stats Row */
+  .hero-stats {
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-top: 24px;
+  }
+
+  /* Single Column Grids */
+  .pillars-grid,
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  /* Scrollable Menu Tabs on Narrow Screens */
+  .menu-tabs {
+    display: flex;
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 10px;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .menu-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Reservation Form: Stack paired inputs */
+  .form-card {
+    padding: 24px 20px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+  }
+
+  /* Coffee Loader Card */
+  .loader-card {
+    width: 90%;
+    max-width: 320px;
+    padding: 24px 16px;
+  }
+
+  /* Footer */
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+/* =========================================
+   RESPONSIVE MEDIA QUERIES (AURA ROAST)
+   ========================================= */
+
+/* --- Tablet & Small Laptops (max-width: 992px) --- */
+@media (max-width: 992px) {
+  .container {
+    padding-inline: 24px;
+  }
+
+  /* Hero Grid: Stack content and featured coffee card */
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .hero-content p {
+    margin-inline: auto;
+  }
+
+  .hero-actions,
+  .hero-stats {
+    justify-content: center;
+  }
+
+  .coffee-card {
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  /* Philosophy Pillars: 2 columns on tablet */
+  .pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  /* Reservation & Visit Info: Stack vertically */
+  .reserve-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
 }
 
-/* Extra large devices (Wide monitors, 1200px and up) */
-@media (min-width: 1200px) {
-  
+/* --- Mobile Devices (max-width: 768px) --- */
+@media (max-width: 768px) {
+  /* Sticky Navbar & Hamburger Dropdown */
+  .nav-inner {
+    position: relative;
+    padding-inline: 20px;
+  }
+
+  .menu-toggle {
+    display: block;
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    cursor: pointer;
+    color: inherit;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #faf7f2; /* Match your navbar background */
+    padding: 20px;
+    gap: 16px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+    text-align: center;
+  }
+
+  /* Toggle this class via JS on #menuToggle click */
+  .nav-links.active,
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links .btn-sm {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Fluid Section & Hero Spacing */
+  .section {
+    padding-block: 60px;
+  }
+
+  .hero {
+    padding-top: 100px;
+    padding-bottom: 60px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2rem, 8vw, 2.6rem);
+    line-height: 1.15;
+  }
+
+  /* Hero CTA Buttons */
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 340px;
+    margin-inline: auto;
+    gap: 12px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Hero Stats Row */
+  .hero-stats {
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-top: 24px;
+  }
+
+  /* Single Column Grids */
+  .pillars-grid,
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  /* Scrollable Menu Tabs on Narrow Screens */
+  .menu-tabs {
+    display: flex;
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 10px;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .menu-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Reservation Form: Stack paired inputs */
+  .form-card {
+    padding: 24px 20px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+  }
+
+  /* Coffee Loader Card */
+  .loader-card {
+    width: 90%;
+    max-width: 320px;
+    padding: 24px 16px;
+  }
+
+  /* Footer */
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 992px) {
+  .container {
+    padding-inline: 24px;
+  }
+
+  /* Hero Grid: Stack content and featured coffee card */
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .hero-content p {
+    margin-inline: auto;
+  }
+
+  .hero-actions,
+  .hero-stats {
+    justify-content: center;
+  }
+
+  .coffee-card {
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  /* Philosophy Pillars: 2 columns on tablet */
+  .pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  /* Reservation & Visit Info: Stack vertically */
+  .reserve-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+/* --- Mobile Devices (max-width: 768px) --- */
+@media (max-width: 768px) {
+  /* Sticky Navbar & Hamburger Dropdown */
+  .nav-inner {
+    position: relative;
+    padding-inline: 20px;
+  }
+
+  .menu-toggle {
+    display: block;
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    cursor: pointer;
+    color: inherit;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #faf7f2; /* Match your navbar background */
+    padding: 20px;
+    gap: 16px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+    text-align: center;
+  }
+
+  /* Toggle this class via JS on #menuToggle click */
+  .nav-links.active,
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links .btn-sm {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Fluid Section & Hero Spacing */
+  .section {
+    padding-block: 60px;
+  }
+
+  .hero {
+    padding-top: 100px;
+    padding-bottom: 60px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2rem, 8vw, 2.6rem);
+    line-height: 1.15;
+  }
+
+  /* Hero CTA Buttons */
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 340px;
+    margin-inline: auto;
+    gap: 12px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Hero Stats Row */
+  .hero-stats {
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-top: 24px;
+  }
+
+  /* Single Column Grids */
+  .pillars-grid,
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  /* Scrollable Menu Tabs on Narrow Screens */
+  .menu-tabs {
+    display: flex;
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 10px;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .menu-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Reservation Form: Stack paired inputs */
+  .form-card {
+    padding: 24px 20px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+  }
+
+  /* Coffee Loader Card */
+  .loader-card {
+    width: 90%;
+    max-width: 320px;
+    padding: 24px 16px;
+  }
+
+  /* Footer */
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES (AURA ROAST)
+   ========================================= */
+
+@media (max-width: 992px) {
+  .container {
+    padding-inline: 24px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .hero-content p {
+    margin-inline: auto;
+  }
+
+  .hero-actions,
+  .hero-stats {
+    justify-content: center;
+  }
+
+  .coffee-card {
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  .pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .reserve-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-inner {
+    position: relative;
+    padding-inline: 20px;
+  }
+
+  .menu-toggle {
+    display: block;
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    cursor: pointer;
+    color: inherit;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #faf7f2;
+    padding: 20px;
+    gap: 16px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+    text-align: center;
+  }
+
+  .nav-links.active,
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links .btn-sm {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .section {
+    padding-block: 60px;
+  }
+
+  .hero {
+    padding-top: 100px;
+    padding-bottom: 60px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2rem, 8vw, 2.6rem);
+    line-height: 1.15;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 340px;
+    margin-inline: auto;
+    gap: 12px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero-stats {
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-top: 24px;
+  }
+
+  .pillars-grid,
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .menu-tabs {
+    display: flex;
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 10px;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .menu-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .form-card {
+    padding: 24px 20px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .loader-card {
+    width: 90%;
+    max-width: 320px;
+    padding: 24px 16px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand {
+    font-size: 1.15rem;
+  }
+
+  .hero-stats {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .coffee-card {
+    padding: 20px 16px;
+  }
 }
