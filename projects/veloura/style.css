@@ -1468,27 +1468,174 @@ body {
 }
 
 
-/* Default styles (Mobile first: under 576px) */
+/* ==========================================================================
+   VELOURA — RESPONSIVE @MEDIA QUERIES ONLY
+   ========================================================================== */
 
-/* Small devices (Landscape phones, 576px and up) */
-@media (min-width: 576px) {
-  
-}
-
-/* Medium devices (Tablets, 768px and up) */
-@media (min-width: 768px) {
-  .two-column {
-    display: flex;
-    gap: 2rem;
+/* ---------- Touchscreens & Tablets (≤ 1024px) ---------- */
+@media (hover: none), (max-width: 1024px) {
+  .editorial-cursor {
+    display: none !important;
   }
 }
 
-/* Large devices (Laptops & Desktops, 992px and up) */
-@media (min-width: 992px) {
-  
+@media (max-width: 1024px) {
+  .navbar {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+  }
+
+  .nav-links,
+  .nav-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem 1.25rem;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .hero-vertical-tag {
+    position: static;
+    transform: none;
+    margin-bottom: -0.75rem;
+  }
+
+  .hero-image {
+    max-height: 62vh;
+  }
+
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bento-card.tall {
+    grid-row: span 1;
+  }
+
+  .material-grid,
+  .atelier-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .lookbook-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lookbook-main {
+    grid-column: span 2;
+    aspect-ratio: 4 / 3;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
 }
 
-/* Extra large devices (Wide monitors, 1200px and up) */
-@media (min-width: 1200px) {
-  
+/* ---------- Mobile Devices (≤ 768px) ---------- */
+@media (max-width: 768px) {
+  .announcement-bar {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.4rem;
+    font-size: 0.62rem;
+    padding: 0.65rem 1.25rem;
+  }
+
+  .section-container,
+  .material-archive {
+    padding: 3.5rem 1.25rem;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bento-grid,
+  .material-stage,
+  .lookbook-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lookbook-main {
+    grid-column: span 1;
+    aspect-ratio: 3 / 4;
+  }
+
+  .hotspot-card {
+    width: 180px;
+    max-width: calc(100% - 1.5rem);
+  }
+
+  .atelier-content {
+    padding: 2.5rem 1.25rem;
+  }
+
+  .footer {
+    padding: 3rem 1.25rem 2rem;
+  }
+
+  .footer-links {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .drawer {
+    width: 100vw;
+  }
+
+  .film-frame {
+    aspect-ratio: 4 / 3;
+  }
 }
+
+/* ---------- Small Mobile Screens (≤ 480px) ---------- */
+@media (max-width: 480px) {
+  .nav-links,
+  .nav-actions {
+    gap: 0.65rem 0.9rem;
+    font-size: 0.65rem;
+  }
+
+  .hero-content h1 {
+    font-size: 2.1rem;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-cta .btn-dark,
+  .hero-cta .btn-link {
+    width: 100%;
+    text-align: center;
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+  }
+
+  .newsletter-form button {
+    width: 100%;
+  }
+
+  .footer-links {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .drawer {
+    padding: 1.25rem;
+  }
+}
+
