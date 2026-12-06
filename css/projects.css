@@ -585,27 +585,145 @@ footer {
   line-height: 1.5;
 }
 
-/* Default styles (Mobile first: under 576px) */
+/* =========================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================= */
 
-/* Small devices (Landscape phones, 576px and up) */
-@media (min-width: 576px) {
-  
+/* Tablets & Small Laptops (<= 992px) */
+@media (max-width: 992px) {
+  main {
+    padding: 3.5rem 1.5rem 4rem;
+  }
+
+  .preview-canvas {
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+
+  .project-card {
+    padding: 1.75rem;
+  }
 }
 
-/* Medium devices (Tablets, 768px and up) */
-@media (min-width: 768px) {
-  .two-column {
-    display: flex;
+/* Tablets & Large Phones (<= 768px) */
+@media (max-width: 768px) {
+  .nav-container {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 0.9rem 1.25rem;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    line-height: 1.15;
+  }
+
+  .preview-canvas {
+    grid-template-columns: 1fr;
+  }
+
+  .spotlight-card {
+    margin-bottom: 3rem;
+  }
+
+  .projects-stack {
     gap: 2rem;
   }
 }
 
-/* Large devices (Laptops & Desktops, 992px and up) */
-@media (min-width: 992px) {
-  
-}
+/* Mobile Phones (<= 480px) */
+@media (max-width: 480px) {
+  main {
+    padding: 2.5rem 1rem 3rem;
+  }
 
-/* Extra large devices (Wide monitors, 1200px and up) */
-@media (min-width: 1200px) {
-  
+  .nav-links {
+    gap: 0.85rem;
+  }
+
+  .nav-links a {
+    font-size: 0.82rem;
+  }
+
+  .live-clock-pill {
+    font-size: 0.72rem;
+    padding: 0.3rem 0.65rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .hero-sub {
+    font-size: 0.95rem;
+  }
+
+  .hero-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .hero-meta span:nth-child(even) {
+    display: none;
+  }
+
+  .filter-bar {
+    gap: 0.5rem;
+  }
+
+  .filter-btn {
+    font-size: 0.8rem;
+    padding: 0.45rem 0.9rem;
+  }
+
+  .browser-bar {
+    padding: 0.65rem 0.9rem;
+  }
+
+  .browser-url {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.65rem;
+  }
+
+  .spacer {
+    display: none;
+  }
+
+  .project-card {
+    padding: 1.25rem;
+  }
+
+  .project-title {
+    font-size: 1.35rem;
+  }
+
+  .project-actions {
+    flex-direction: column;
+  }
+
+  .project-actions a {
+    width: 100%;
+    text-align: center;
+  }
+
+  .bottom-cta {
+    margin-top: 3.5rem;
+    padding: 2.25rem 1.25rem;
+  }
+
+  footer {
+    padding: 1.5rem 1rem;
+    font-size: 0.8rem;
+  }
 }
