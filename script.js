@@ -657,3 +657,20 @@ window.addEventListener("pageshow", (e) => {
     document.getElementById("studio-loader").classList.remove("is-loading");
   }
 });
+
+
+
+const burger = document.getElementById('hamburger');
+const mainNav = document.getElementById('main-nav');
+burger.addEventListener('click', () => {
+  const open = mainNav.classList.toggle('open');
+  burger.classList.toggle('active', open);
+  burger.setAttribute('aria-expanded', open);
+});
+mainNav.querySelectorAll('a').forEach(a =>
+  a.addEventListener('click', () => {
+    mainNav.classList.remove('open');
+    burger.classList.remove('active');
+    burger.setAttribute('aria-expanded', false);
+  })
+);
