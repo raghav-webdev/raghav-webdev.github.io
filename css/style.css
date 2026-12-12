@@ -1380,303 +1380,245 @@ main {
   transition: width 0.08s linear;
 }
 
-/* ==========================================================
-   responsive.css  -  load AFTER css/style.css
-   <link rel="stylesheet" href="css/style.css">
-   <link rel="stylesheet" href="css/responsive.css">
-   Desktop design is untouched; everything below only applies
-   on smaller screens. !important is used on layout resets
-   because I can't see the specificity in your style.css.
-   ========================================================== */
+/* =========================================================
+   responsive.css — all mobile/tablet styles + hamburger menu
+   Load AFTER style.css
+   ========================================================= */
 
-/* ---------- Global safety net (all sizes) ---------- */
-html { -webkit-text-size-adjust: 100%; }
-img, svg, video { max-width: 100%; }
-body { overflow-x: hidden; }
-
-
-/* ==========================================================
-   LARGE TABLET / SMALL LAPTOP  (<= 1100px)
-   ========================================================== */
-@media (max-width: 1100px) {
-  .navbar { padding-left: 24px !important; padding-right: 24px !important; }
-
-  main { gap: 24px; }
-
-  .features-grid { grid-template-columns: repeat(2, 1fr) !important; }
-  .stats-banner  { flex-wrap: wrap !important; }
-  .stats-banner .stat-item { flex: 1 1 45% !important; }
-
-  .projects-grid { grid-template-columns: repeat(2, 1fr) !important; }
-  .services-grid { grid-template-columns: repeat(2, 1fr) !important; }
-
-  .footer-top { gap: 32px !important; }
+/* Hamburger button: hidden on desktop */
+.hamburger {
+  display: none;
+  background: none;
+  border: 0;
+  padding: 8px;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  z-index: 1001;
 }
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2.5px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform .3s ease, opacity .3s ease;
+}
+.hamburger.active span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
 
+img, svg { max-width: 100%; }
+html, body { overflow-x: hidden; }
 
-/* ==========================================================
-   TABLET  (<= 900px)
-   ========================================================== */
-@media (max-width: 900px) {
-
-  /* ----- Navbar: logo + clock on row 1, links scroll on row 2 ----- */
-  .navbar {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 10px 12px !important;
-    padding: 12px 16px !important;
-    height: auto !important;
-  }
-  .navbar .logo     { order: 1; font-size: 1.15rem; }
-  .navbar .nav-right{ order: 2; }
-  .navbar nav {
-    order: 3;
-    width: 100%;
-    display: flex !important;
-    gap: 6px !important;
-    overflow-x: auto;
-    white-space: nowrap;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 2px;
-  }
-  .navbar nav::-webkit-scrollbar { display: none; }
-  .navbar nav a {
-    flex: 0 0 auto;
-    padding: 8px 14px !important;
-    font-size: 0.9rem !important;
-  }
-  .pop-up { display: none !important; }              /* "Available for Projects" */
-  .live-clock-pill { font-size: 0.78rem !important; padding: 6px 12px !important; }
-
-  /* ----- Hero: stack into one column ----- */
+/* ---------------- Tablet (<= 992px) ---------------- */
+@media (max-width: 992px) {
   main {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    gap: 16px !important;
-    padding: 32px 20px 24px !important;
-    min-height: 0 !important;
+    flex-direction: column !important;
+    padding: 40px 24px !important;
+    gap: 40px;
     height: auto !important;
+    min-height: 0 !important;
   }
-  .hero-left {
-    flex: 1 1 100% !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    text-align: center;
-  }
-  .hero-left .pop-up2 { margin-left: auto; margin-right: auto; }
-
-  .text-1, .text-2 {
-    font-size: clamp(2rem, 8.5vw, 3.2rem) !important;
-    line-height: 1.12 !important;
-  }
-  .text-3, .text-4 {
-    font-size: clamp(0.95rem, 3.2vw, 1.1rem) !important;
-    line-height: 1.5 !important;
-    margin: 0 !important;
-  }
-
-  .start-project, .explore-my-work {
-    display: inline-block !important;
-    margin: 18px 6px 0 !important;
-  }
-
-  .hero-footer { margin-top: 28px !important; }
-  .tech-stack {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    gap: 14px !important;
-  }
-  .tech-item svg { width: 30px !important; height: 30px !important; }
-  .scroll-indicator { display: none !important; }
-
-  /* Hero image + floating badges become a tidy block under the text */
-  .side-image {
-    flex: 1 1 100% !important;
-    position: static !important;
-    width: 100% !important;
-    max-width: 420px !important;
-    margin: 8px auto 0 !important;
-  }
-  .side-image img { width: 100% !important; height: auto !important; display: block; }
-
-  .side-image-box,
-  .side-image-box-2 {
-    position: static !important;
-    flex: 1 1 calc(50% - 8px) !important;
-    max-width: 260px;
-    margin: 0 auto !important;
-    transform: none !important;
-    inset: auto !important;
-    justify-content: center;
-  }
-
-  /* ----- "Why choose me" ----- */
-  .hero { padding: 40px 20px !important; }
-  .hero-main { justify-content: center !important; }
-  .texts-3-texts { font-size: clamp(1.7rem, 6vw, 2.4rem) !important; text-align: center; }
-  .p-5 { text-align: center; font-size: 0.95rem !important; }
-
-  /* ----- Section wrappers ----- */
-  .section-container { padding: 48px 20px !important; }
-  .section-header-row {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 16px !important;
-  }
-  .section-heading { font-size: clamp(1.6rem, 5.5vw, 2.2rem) !important; }
-
-  /* ----- About ----- */
-  .about-grid {
-    display: grid !important;
-    grid-template-columns: 1fr !important;
-    gap: 28px !important;
-    text-align: center;
-  }
-  .about-img-box {
-    width: min(240px, 70%) !important;
-    margin: 0 auto !important;
-  }
-  .about-img-box img { width: 100%; height: auto; border-radius: inherit; }
-  .about-stats { justify-content: center !important; gap: 24px !important; }
-  .about-skills-list ul { display: inline-block; text-align: left; padding: 0; }
-  .about-skills-list .dark-pill-btn { display: inline-block; margin-top: 16px; }
-
-  /* ----- Skills ----- */
-  .skills-row {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    gap: 16px !important;
-  }
-  .skill-box { flex: 0 0 calc(33.333% - 12px) !important; min-width: 96px; }
-
-  /* ----- CTA banner ----- */
-  .home-cta-section { padding: 40px 20px !important; }
-  .home-cta-card {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 28px !important;
-    padding: 28px 22px !important;
-  }
-  .cta-left, .cta-right-box { width: 100% !important; max-width: 100% !important; }
-  .cta-left h2 { font-size: clamp(1.5rem, 5.5vw, 2rem) !important; }
-
-  /* ----- Footer ----- */
-  .footer-top {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 32px !important;
-  }
-  .footer-brand { grid-column: 1 / -1; }
-}
-
-
-/* ==========================================================
-   PHONE  (<= 600px)
-   ========================================================== */
-@media (max-width: 600px) {
+  .hero-left { width: 100% !important; max-width: 100% !important; }
+  .side-image { width: 100% !important; max-width: 420px; margin: 0 auto; }
+  .side-image img { width: 100%; height: auto; }
 
   .features-grid,
-  .projects-grid,
-  .services-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
+  .services-grid,
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .stats-banner {
+    flex-wrap: wrap !important;
+    gap: 20px;
+  }
+  .stats-banner .stat-item { flex: 1 1 40%; }
 
+  .about-grid {
+    grid-template-columns: 1fr !important;
+    text-align: center;
+  }
+  .about-img-box { max-width: 260px; margin: 0 auto; }
+  .about-stats { justify-content: center; }
+
+  .home-cta-card {
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
+    gap: 28px;
+  }
+  .footer-top {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 32px;
+  }
+}
+
+/* ---------------- Mobile (<= 768px) ---------------- */
+@media (max-width: 768px) {
+
+  /* ---- Header + hamburger ---- */
+  .navbar {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px !important;
+    gap: 0;
+  }
+  .hamburger { display: flex; order: 3; }
+  .logo { order: 1; font-size: 1.15rem; }
+  .nav-right { order: 2; margin-left: auto; margin-right: 10px; }
+  .live-clock-pill { font-size: .72rem; padding: 5px 10px; }
+  .pop-up { display: none !important; }
+
+  .navbar nav {
+    order: 4;
+    width: 100%;
+    display: flex !important;
+    flex-direction: column;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .35s ease, padding .35s ease;
+  }
+  .navbar nav.open {
+    max-height: 400px;
+    padding: 10px 0 6px;
+  }
+  .navbar nav a {
+    display: block;
+    width: 100%;
+    padding: 13px 4px;
+    margin: 0 !important;
+    border-top: 1px solid rgba(128, 128, 128, .2);
+    font-size: 1rem;
+  }
+
+  /* ---- Hero ---- */
+  main { padding: 28px 18px !important; }
+  .text-1, .text-2 {
+    font-size: clamp(2rem, 9vw, 2.8rem) !important;
+    line-height: 1.15 !important;
+  }
+  .text-3, .text-4 {
+    font-size: .95rem !important;
+    line-height: 1.5;
+  }
+  .start-project,
+  .explore-my-work {
+    display: block !important;
+    width: 100%;
+    text-align: center;
+    margin: 12px 0 0 !important;
+    box-sizing: border-box;
+  }
+  .hero-footer { margin-top: 28px; }
+  .tech-stack {
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: flex-start;
+  }
+  .tech-item svg { width: 28px; height: 28px; }
+  .scroll-indicator { display: none !important; }
+
+  /* floating badges on hero image */
+  .side-image { position: relative; max-width: 300px; }
+  .side-image-box,
+  .side-image-box-2 {
+    transform: scale(.85);
+    transform-origin: left center;
+  }
+  .side-image-box { left: 0 !important; top: 8% !important; }
+  .side-image-box-2 {
+    left: auto !important;
+    right: 0 !important;
+    bottom: 6% !important;
+    transform-origin: right center;
+  }
+
+  /* ---- Why choose me ---- */
+  .hero { padding: 40px 18px !important; }
+  .texts-3-texts { font-size: 1.8rem !important; }
+  .features-grid,
+  .services-grid,
+  .projects-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px;
+  }
   .stats-banner {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
-    gap: 18px 12px !important;
+    gap: 18px;
     padding: 20px 16px !important;
   }
-  .stats-banner .stat-item {
-    flex-direction: column !important;
-    text-align: center;
-    gap: 6px !important;
-  }
-  .stat-text h3 { font-size: 1.4rem !important; }
-  .stat-text p  { font-size: 0.78rem !important; }
+  .stat-item { flex-direction: row; gap: 10px; }
+  .stat-text h3 { font-size: 1.4rem; }
+  .stat-text p { font-size: .8rem; }
 
-  /* Full-width tappable buttons */
-  .start-project, .explore-my-work,
-  .dark-pill-btn, .btn-cream-lg, .btn-dark-ghost {
-    display: block !important;
-    width: 100% !important;
-    box-sizing: border-box;
-    text-align: center;
-    margin: 12px 0 0 !important;
-    padding-top: 14px !important;
-    padding-bottom: 14px !important;
-  }
-  .about-skills-list .dark-pill-btn { display: block !important; }
-  .cta-btn-row { flex-direction: column !important; gap: 0 !important; }
-
-  /* Hero badges: stack one per row */
-  .side-image-box,
-  .side-image-box-2 { flex: 1 1 100% !important; max-width: 100%; }
-
-  /* Feature / service cards a bit tighter */
-  .feature-card, .service-card { padding: 16px !important; }
-  .icon-circle { flex-shrink: 0; }
-
-  /* Project cards */
-  .project-thumb { min-height: 180px; }
-  .project-info {
+  /* ---- Generic sections ---- */
+  .section-container { padding: 40px 18px !important; }
+  .section-heading { font-size: 1.7rem !important; }
+  .section-header-row {
     flex-direction: column !important;
     align-items: flex-start !important;
-    gap: 10px !important;
+    gap: 16px;
   }
+  .dark-pill-btn { align-self: stretch; text-align: center; }
 
-  /* Skills: 2 per row */
-  .skill-box { flex: 0 0 calc(50% - 8px) !important; }
+  /* ---- Skills ---- */
+  .skills-row {
+    flex-wrap: wrap !important;
+    justify-content: center;
+    gap: 14px;
+  }
+  .skill-box { flex: 0 0 calc(33.33% - 14px); }
 
-  /* Footer: single column */
-  .footer-top { grid-template-columns: 1fr !important; gap: 28px !important; }
-  .footer-socials { flex-wrap: wrap; gap: 10px 16px; }
+  /* ---- About ---- */
+  .about-stats { gap: 18px; flex-wrap: wrap; }
+  .about-skills-list ul { display: inline-block; text-align: left; }
+
+  /* ---- CTA banner ---- */
+  .home-cta-section { padding: 30px 14px !important; }
+  .home-cta-card { padding: 28px 20px !important; }
+  .home-cta-card h2 { font-size: 1.6rem !important; }
+  .cta-btn-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cta-btn-row a { width: 100%; text-align: center; box-sizing: border-box; }
+  .cta-right-box { width: 100% !important; box-sizing: border-box; }
+  .direct-item strong { font-size: .95rem; word-break: break-all; }
+
+  /* ---- Footer ---- */
+  .main-footer { padding: 36px 18px 20px !important; }
+  .footer-top {
+    grid-template-columns: 1fr !important;
+    gap: 28px;
+  }
+  .footer-socials { flex-wrap: wrap; gap: 12px; }
   .footer-bottom {
     flex-direction: column !important;
-    gap: 6px !important;
+    gap: 8px;
     text-align: center;
   }
 
-  /* Loader */
-  .loader-card-clean { width: min(88vw, 340px) !important; padding: 18px !important; }
-  .loader-brand-text { font-size: clamp(1.2rem, 6vw, 1.6rem) !important; }
+  /* ---- Loader card ---- */
+  .loader-card-clean {
+    width: 86% !important;
+    padding: 20px !important;
+  }
+  .loader-brand-text { font-size: 1.4rem !important; }
 }
 
+/* ---------------- Small phones (<= 480px) ---------------- */
+@media (max-width: 480px) {
+  .live-clock-pill { display: none; }
+  .nav-right { display: none; }
+  .hamburger { margin-left: auto; }
 
-/* ==========================================================
-   SMALL PHONE  (<= 400px)
-   ========================================================== */
-@media (max-width: 400px) {
-  .navbar { padding: 10px 12px !important; }
-  .navbar .logo { font-size: 1.05rem; }
-  .live-clock-pill { font-size: 0.7rem !important; padding: 5px 9px !important; }
-
-  main, .hero, .section-container, .home-cta-section {
-    padding-left: 14px !important;
-    padding-right: 14px !important;
-  }
-
-  .text-1, .text-2 { font-size: 1.85rem !important; }
+  .skill-box { flex: 0 0 calc(50% - 14px); }
   .stats-banner { grid-template-columns: 1fr !important; }
-}
-
-
-/* ---------- Touch devices: no sticky hover states ---------- */
-@media (hover: none) {
-  .project-card:hover,
-  .feature-card:hover,
-  .service-card:hover { transform: none !important; }
-}
-
-/* ---------- Respect reduced-motion preference ---------- */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  .about-stats strong { font-size: 1.2rem; }
+  .project-info { flex-direction: column; align-items: flex-start; gap: 8px; }
 }
