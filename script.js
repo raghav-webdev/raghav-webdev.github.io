@@ -660,17 +660,17 @@ window.addEventListener("pageshow", (e) => {
 
 
 
-const burger = document.getElementById('hamburger');
-const mainNav = document.getElementById('main-nav');
-burger.addEventListener('click', () => {
-  const open = mainNav.classList.toggle('open');
-  burger.classList.toggle('active', open);
-  burger.setAttribute('aria-expanded', open);
-});
-mainNav.querySelectorAll('a').forEach(a =>
-  a.addEventListener('click', () => {
-    mainNav.classList.remove('open');
-    burger.classList.remove('active');
-    burger.setAttribute('aria-expanded', false);
-  })
-);
+(function () {
+  const burger = document.getElementById('hamburger');
+  const nav = document.querySelector('.navbar nav');
+  if (!burger || !nav) return;
+
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    burger.classList.toggle('active', open);
+    burger.setAttribute('aria-expanded', open);
+  }
+
+  burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+})();
