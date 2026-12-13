@@ -8,18 +8,14 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <meta name="viewport" content="width=device-width,
-  initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
 
-<meta name="google-site-verification" content="OfWnLZDwUZ5ai56O7Pju_4fdaxp5IkiK3pA5VT5CDGg" />
-<meta name="description"
-content="I'm Raghav, a web developer creating
-modern, responsive and professional websites.">
-
-<meta name="author" content="Raghav">
-
-<meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="OfWnLZDwUZ5ai56O7Pju_4fdaxp5IkiK3pA5VT5CDGg" />
+  <meta name="description"
+    content="I'm Raghav, a web developer creating modern, responsive and professional websites.">
+  <meta name="author" content="Raghav">
+  <meta name="robots" content="index, follow">
 </head>
 
 <body>
@@ -30,7 +26,7 @@ modern, responsive and professional websites.">
       RAGHAV<span>.DEV</span>
     </div>
 
-    <nav>
+    <nav id="main-nav">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="skills.html">Skills</a>
@@ -39,10 +35,8 @@ modern, responsive and professional websites.">
     </nav>
 
     <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
-  <span></span><span></span><span></span>
-</button>
-
-<nav id="main-nav">
+      <span></span><span></span><span></span>
+    </button>
 
     <div class="nav-right">
       <div class="live-clock-pill">
@@ -135,33 +129,33 @@ modern, responsive and professional websites.">
       </div>
     </div>
 
-    <!-- Right Column: Side Image -->
+    <!-- Right Column: Side Image + floating badges (badges now INSIDE .side-image) -->
     <div class="side-image">
-      <img src="pictures/side-image.png" alt="side-image">
-    </div>
+      <img src="pictures/side-image.png" alt="Laptop on a desk with a plant">
 
-    <div class="side-image-box">
-      <p class="p-2">&lt;/&gt;</p>
-      <div class="divider-2"></div>
-      <div class="texts">
-        <h4>Clean Code</h4>
-        <p>Better Results</p>
+      <div class="side-image-box">
+        <p class="p-2">&lt;/&gt;</p>
+        <div class="divider-2"></div>
+        <div class="texts">
+          <h4>Clean Code</h4>
+          <p>Better Results</p>
+        </div>
       </div>
-    </div>
 
-    <div class="side-image-box-2">
-      <p class="p-3">&#9889</p>
-      <div class="divider-2"></div>
-      <div class="texts">
-        <h4>Fast Work</h4>
-        <p>On Time</p>
+      <div class="side-image-box-2">
+        <p class="p-3">&#9889;</p>
+        <div class="divider-2"></div>
+        <div class="texts">
+          <h4>Fast Work</h4>
+          <p>On Time</p>
+        </div>
       </div>
     </div>
   </main>
 
   <section class="hero">
     <div class="hero-main">
-      <p class="p-4"> &#43</p>
+      <p class="p-4">&#43;</p>
       <div class="texts-2">
         <p>Why Choose Me?</p>
       </div>
@@ -363,7 +357,8 @@ modern, responsive and professional websites.">
         <!-- Left Image Box -->
         <div class="about-img-box">
           <!-- Apni photo ka path yahan dalein -->
-          <img src="pictures/download (1).jpg" alt="Raghav">
+          <!-- Tip: rename this file to something without spaces, e.g. raghav.jpg -->
+          <img src="pictures/download%20(1).jpg" alt="Raghav">
         </div>
 
         <!-- Middle Info -->
@@ -411,31 +406,31 @@ modern, responsive and professional websites.">
       <div class="skills-row">
         <div class="skill-box">
           <div class="skill-icon html-bg">
-            <img src="pictures/text.png">
+            <img src="pictures/text.png" alt="HTML icon">
           </div>
           <span>HTML</span>
         </div>
         <div class="skill-box">
           <div class="skill-icon css-bg">
-            <img src="pictures/css-3.png">
+            <img src="pictures/css-3.png" alt="CSS icon">
           </div>
           <span>CSS</span>
         </div>
         <div class="skill-box">
           <div class="skill-icon js-bg">
-            <img src="pictures/java-script.png">
+            <img src="pictures/java-script.png" alt="JavaScript icon">
           </div>
           <span>JavaScript</span>
         </div>
         <div class="skill-box">
           <div class="skill-icon git-bg">
-            <img src="pictures/github.png">
+            <img src="pictures/github.png" alt="GitHub icon">
           </div>
           <span>Git &amp; GitHub</span>
         </div>
         <div class="skill-box">
           <div class="skill-icon figma-bg">
-            <img src="pictures/icons8-logo-figma-48.png">
+            <img src="pictures/icons8-logo-figma-48.png" alt="Figma icon">
           </div>
           <span>Figma</span>
         </div>
@@ -457,7 +452,7 @@ modern, responsive and professional websites.">
         <div class="services-grid">
           <div class="service-card">
             <div class="icon-circle">
-              <img src="pictures/icons8-computer-64.png">
+              <img src="pictures/icons8-computer-64.png" alt="Website development icon">
             </div>
             <div>
               <h3>Website Development</h3>
@@ -467,7 +462,7 @@ modern, responsive and professional websites.">
 
           <div class="service-card">
             <div class="icon-circle">
-              <img src="pictures/icons8-rocket-48.png">
+              <img src="pictures/icons8-rocket-48.png" alt="Landing pages icon">
             </div>
             <div>
               <h3>Landing Pages</h3>
@@ -477,7 +472,7 @@ modern, responsive and professional websites.">
 
           <div class="service-card">
             <div class="icon-circle">
-              <img src="pictures/ux.png">
+              <img src="pictures/ux.png" alt="UI/UX design icon">
             </div>
             <div>
               <h3>UI/UX Design</h3>
@@ -488,99 +483,102 @@ modern, responsive and professional websites.">
       </div>
     </section>
 
-    <!-- HOME PAGE CTA BANNER (Replaces redundant contact form) -->
-    <section class="home-cta-section">
-      <div class="home-cta-card">
-        <div class="cta-left">
-          <span class="cta-pill">
-            <span class="pulse-dot"></span> Available for New Projects
-          </span>
-          <h2>Have a project in mind? <br />Let’s build it together.</h2>
-          <p>
-            Whether you need a high-converting brand website, a modern landing page, or a custom frontend build—let’s
-            turn your idea into reality.
-          </p>
-          <div class="cta-btn-row">
-            <a href="contact.html" class="btn-cream-lg">Start a Project &rarr;</a>
-            <a href="projects.html" class="btn-dark-ghost">Explore Work</a>
-          </div>
-        </div>
+  </section><!-- end .hero (was never closed before) -->
 
-        <!-- Quick Direct Contact Card inside Banner -->
-        <div class="cta-right-box">
-          <span class="box-kicker">DIRECT REACH</span>
-          <a href="mailto:raghav.dev@gmail.com" class="direct-item">
-            <strong>raghavbuilds.dev@gmail.com</strong>
-            <span>Drop an email anytime &#8599;</span>
-          </a>
-          <a href="tel:+917668279463" class="direct-item">
-            <strong>+91 76682 79463</strong>
-            <span>Call or WhatsApp &bull; IST</span>
-          </a>
-          <div class="direct-loc">
-            📍 Roorkee, India &bull; Remote Worldwide
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- STRUCTURED MULTI-COLUMN FOOTER -->
-    <footer class="main-footer">
-      <div class="footer-top">
-        <!-- Brand Column -->
-        <div class="footer-brand">
-          <a href="index.html" class="logo">RAGHAV<span>.DEV</span></a>
-          <p>
-            Frontend web developer crafting fast, responsive, and high-converting digital experiences for growing
-            brands.
-          </p>
-          <div class="footer-socials">
-            <a href="#" aria-label="GitHub">GitHub</a>
-            <a href="#" aria-label="Instagram">Instagram</a>
-            <a href="#" aria-label="YouTube">YouTube</a>
-            <a href="#" aria-label="LinkedIn">LinkedIn</a>
-          </div>
-        </div>
-
-        <!-- Navigation Column -->
-        <div class="footer-col">
-          <h4>Navigation</h4>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="skills.html">Skills</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-
-        <!-- Services Column -->
-        <div class="footer-col">
-          <h4>Capabilities</h4>
-          <ul>
-            <li><a href="skills.html">Responsive Web Design</a></li>
-            <li><a href="skills.html">Landing Page Builds</a></li>
-            <li><a href="skills.html">UI/UX to Clean Code</a></li>
-            <li><a href="skills.html">Speed &amp; SEO Optimization</a></li>
-          </ul>
+  <!-- HOME PAGE CTA BANNER (Replaces redundant contact form) -->
+  <section class="home-cta-section">
+    <div class="home-cta-card">
+      <div class="cta-left">
+        <span class="cta-pill">
+          <span class="pulse-dot"></span> Available for New Projects
+        </span>
+        <h2>Have a project in mind? <br />Let’s build it together.</h2>
+        <p>
+          Whether you need a high-converting brand website, a modern landing page, or a custom frontend build—let’s
+          turn your idea into reality.
+        </p>
+        <div class="cta-btn-row">
+          <a href="contact.html" class="btn-cream-lg">Start a Project &rarr;</a>
+          <a href="projects.html" class="btn-dark-ghost">Explore Work</a>
         </div>
       </div>
 
-      <div class="footer-bottom">
-        <span>&copy; 2026 Raghav Dev. All rights reserved.</span>
-        <span>Designed &amp; Built with Clean Code</span>
+      <!-- Quick Direct Contact Card inside Banner -->
+      <div class="cta-right-box">
+        <span class="box-kicker">DIRECT REACH</span>
+        <!-- FIXED: mailto now matches the email shown on screen -->
+        <a href="mailto:raghavbuilds.dev@gmail.com" class="direct-item">
+          <strong>raghavbuilds.dev@gmail.com</strong>
+          <span>Drop an email anytime &#8599;</span>
+        </a>
+        <a href="tel:+917668279463" class="direct-item">
+          <strong>+91 76682 79463</strong>
+          <span>Call or WhatsApp &bull; IST</span>
+        </a>
+        <div class="direct-loc">
+          📍 Roorkee, India &bull; Remote Worldwide
+        </div>
       </div>
-    </footer>
+    </div>
+  </section>
+
+  <!-- STRUCTURED MULTI-COLUMN FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-top">
+      <!-- Brand Column -->
+      <div class="footer-brand">
+        <a href="index.html" class="logo">RAGHAV<span>.DEV</span></a>
+        <p>
+          Frontend web developer crafting fast, responsive, and high-converting digital experiences for growing
+          brands.
+        </p>
+        <div class="footer-socials">
+          <a href="#" aria-label="GitHub">GitHub</a>
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="YouTube">YouTube</a>
+          <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        </div>
+      </div>
+
+      <!-- Navigation Column -->
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Services Column -->
+      <div class="footer-col">
+        <h4>Capabilities</h4>
+        <ul>
+          <li><a href="skills.html">Responsive Web Design</a></li>
+          <li><a href="skills.html">Landing Page Builds</a></li>
+          <li><a href="skills.html">UI/UX to Clean Code</a></li>
+          <li><a href="skills.html">Speed &amp; SEO Optimization</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Raghav Dev. All rights reserved.</span>
+      <span>Designed &amp; Built with Clean Code</span>
+    </div>
+  </footer>
 
 
-    <!-- Aesthetic Studio Loader (Balanced & Clean) -->
-<div id="studio-loader" class="is-loading">
+  <!-- Aesthetic Studio Loader (Balanced & Clean) -->
+  <div id="studio-loader" class="is-loading">
     <!-- 4 Staggered Pillars -->
     <div class="pillar-wrap">
-        <div class="pillar"></div>
-        <div class="pillar"></div>
-        <div class="pillar"></div>
-        <div class="pillar"></div>
+      <div class="pillar"></div>
+      <div class="pillar"></div>
+      <div class="pillar"></div>
+      <div class="pillar"></div>
     </div>
 
     <!-- Subtle Grid & Mouse Spotlight -->
@@ -589,22 +587,20 @@ modern, responsive and professional websites.">
 
     <!-- Center Floating Glass Pill -->
     <div class="loader-card-clean" id="loader-card-clean">
-        <div class="card-top-row">
-            <span class="code-comment" id="loader-route">// HOME</span>
-            <span class="loader-pct" id="loader-pct">00%</span>
-        </div>
+      <div class="card-top-row">
+        <span class="code-comment" id="loader-route">// HOME</span>
+        <span class="loader-pct" id="loader-pct">00%</span>
+      </div>
 
-        <h1 class="loader-brand-text" id="loader-scramble">&lt;RAGHAV DEV /&gt;</h1>
+      <h1 class="loader-brand-text" id="loader-scramble">&lt;RAGHAV DEV /&gt;</h1>
 
-        <div class="sleek-bar">
-            <div class="sleek-fill" id="sleek-fill"></div>
-        </div>
+      <div class="sleek-bar">
+        <div class="sleek-fill" id="sleek-fill"></div>
+      </div>
     </div>
-</div>
+  </div>
 
-
-
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 
 </body>
 
