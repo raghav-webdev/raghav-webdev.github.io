@@ -339,6 +339,8 @@ main {
 }
 
 /* Right Side Image */
+/* NOTE: both badges (.side-image-box and .side-image-box-2)
+   must be INSIDE this .side-image div in your HTML. */
 .side-image {
   display: flex;
   justify-content: flex-end;
@@ -354,13 +356,16 @@ main {
   border-radius: 20px;
 }
 
+/* FIXED: positioned relative to the image wrapper, not the page */
 .side-image-box {
   display: flex;
   align-items: center;
   gap: 10px;
   position: absolute;
-  top: 180px;
-  right: 430px;
+  top: 12%;
+  left: -30px;
+  right: auto;
+  z-index: 2;
   background-color: #f7f1e8;
   padding: 4px 25px;
   border-radius: 22px;
@@ -392,13 +397,16 @@ main {
   letter-spacing: 1px;
 }
 
+/* FIXED: positioned relative to the image wrapper, not the page */
 .side-image-box-2 {
   display: flex;
   align-items: center;
   gap: 10px;
   position: absolute;
-  top: 560px;
-  right: 60px;
+  bottom: 10%;
+  top: auto;
+  right: -20px;
+  z-index: 2;
   background-color: #f7f1e8;
   padding: 4px 25px;
   border-radius: 22px;
@@ -1509,17 +1517,18 @@ body {
     transform: scale(0.85);
   }
 
+  /* FIXED: left: 8px so the badge no longer gets cut off at the screen edge */
   .side-image-box {
     top: 8%;
     right: auto;
-    left: -4px;
+    left: 8px;
     transform-origin: left center;
   }
 
   .side-image-box-2 {
     top: auto;
     bottom: 6%;
-    right: -4px;
+    right: 8px;
     transform-origin: right center;
   }
 
