@@ -660,32 +660,17 @@ window.addEventListener("pageshow", (e) => {
 
 
 
-/* ===== HAMBURGER MENU (works on every page) ===== */
 (function () {
-  const header = document.querySelector('.navbar');
   const burger = document.getElementById('hamburger');
-  const nav = document.querySelector('.navbar .nav-links');
-  if (!header || !burger || !nav) return;
+  const nav = document.querySelector('.navbar nav');
+  if (!burger || !nav) return;
 
-  const setMenu = (open) => {
-    header.classList.toggle('menu-open', open);
-    burger.setAttribute('aria-expanded', String(open));
-  };
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    burger.classList.toggle('active', open);
+    burger.setAttribute('aria-expanded', open);
+  }
 
-  burger.addEventListener('click', () =>
-    setMenu(!header.classList.contains('menu-open'))
-  );
-  nav.querySelectorAll('a').forEach(a =>
-    a.addEventListener('click', () => setMenu(false))
-  );
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-  document.addEventListener('click', e => { if (!header.contains(e.target)) setMenu(false); });
-  window.addEventListener('resize', () => { if (window.innerWidth > 900) setMenu(false); });
-
-  // auto-highlight the current page's link
-  const current = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  nav.querySelectorAll('a').forEach(a => {
-    const href = (a.getAttribute('href') || '').split('#')[0].toLowerCase();
-    a.classList.toggle('active', href === current);
-  });
+  burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 })();
