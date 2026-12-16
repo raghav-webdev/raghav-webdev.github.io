@@ -709,3 +709,40 @@ window.addEventListener("pageshow", (e) => {
         if (window.innerWidth > 900) setMenu(false);
       });
     })();
+
+    (function () {
+      var header = document.querySelector('header');
+      var burger = document.getElementById('hamburger');
+      var nav = document.querySelector('header .nav-links');
+      if (!header || !burger || !nav) return;
+
+      function setMenu(open) {
+        header.classList.toggle('menu-open', open);
+        burger.setAttribute('aria-expanded', String(open));
+      }
+
+      burger.addEventListener('click', function () {
+        setMenu(!header.classList.contains('menu-open'));
+      });
+
+      nav.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { setMenu(false); });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setMenu(false);
+      });
+      document.addEventListener('click', function (e) {
+        if (!header.contains(e.target)) setMenu(false);
+      });
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 900) setMenu(false);
+      });
+    })();
+
+
+
+
+
+
+
