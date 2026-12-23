@@ -1472,6 +1472,7 @@ body {
   .text-1{
     margin-top: 40px;
     font-size: clamp(2rem, 9vw, 2.8rem);
+    margin-bottom: 0px;
   }
   .text-2 {
     margin-top: 0px;
