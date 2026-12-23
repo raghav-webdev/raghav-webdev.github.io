@@ -79,8 +79,11 @@ h2 {
     .navbar .hamburger {
         display: none;
         background: none;
+        position: relative;
+        width: 40px;
+        height: 40px;
         border: 0;
-        padding: 8px;
+        padding: 0px;
         cursor: pointer;
         flex-direction: column;
         justify-content: center;
