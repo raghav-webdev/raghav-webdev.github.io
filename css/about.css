@@ -76,34 +76,45 @@ h2 {
  /* ===== HAMBURGER MENU ===== */
     .navbar { position: sticky; top: 0; z-index: 1000; }
 
-    .navbar .hamburger {
-        display: none;
-        background: none;
-        border: 0;
-        padding: 8px;
-        cursor: pointer;
-        flex-direction: column;
-        justify-content: center;
-        gap: 5px;
-        color: #171717;
-        z-index: 1001;
-    }
-    .navbar .hamburger span {
-      display: block;
-      width: 24px;
-      height: 2.5px;
-      background: currentColor;
-      border-radius: 2px;
-      transition: transform 0.3s ease, opacity 0.3s ease;
-    }
-    .navbar .hamburger span:nth-child(1) { top: 15px; }
-    .navbar .hamburger span:nth-child(2) { top: 21px; }
-    .navbar .hamburger span:nth-child(3) { top: 27px; }
+   .navbar .hamburger {
+  display: none; /* keep your mobile @media query setting display: flex */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: #171717;
+  z-index: 1001;
+}
 
-    .navbar .hamburger[aria-expanded="true"] span:nth-child(1) { top: 21px; transform: rotate(45deg); }
-    .navbar .hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-    .navbar .hamburger[aria-expanded="true"] span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+.navbar .hamburger span {
+  display: block;
+  width: 24px;
+  height: 2.5px;
+  background-color: currentColor;
+  border-radius: 2px;
+  flex-shrink: 0;
+  transform-origin: center;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
 
+/* Animate into an X when open */
+.navbar .hamburger[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg); /* gap (5px) + height (2.5px) */
+}
+
+.navbar .hamburger[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar .hamburger[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
     @media (max-width: 900px) {
       .navbar .hamburger { display: block; }
       .navbar .nav-right { margin-left: auto; }
