@@ -88,25 +88,24 @@ header {}
 
 
     header .hamburger {
-      display: none;
-      position: relative;
-      width: 44px;
-      height: 44px;
-      padding: 0;
-      border: 1px solid #e3ddd1;
-      border-radius: 12px;
-      background: #fff;
-      cursor: pointer;
-      flex-shrink: 0;
+       display: none;
+        background: none;
+        border: 0;
+        padding: 8px;
+        cursor: pointer;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        color: #171717;
+        z-index: 1001;
     }
     header .hamburger span {
-      position: absolute;
-      left: 11px;
-      right: 11px;
-      height: 2px;
-      background: #17171a;
+      display: block;
+      width: 24px;
+      height: 2.5px;
+      background: currentColor;
       border-radius: 2px;
-      transition: transform 0.28s ease, opacity 0.2s ease, top 0.28s ease;
+      transition: transform 0.3s ease, opacity 0.3s ease;
     }
     header .hamburger span:nth-child(1) { top: 15px; }
     header .hamburger span:nth-child(2) { top: 21px; }
