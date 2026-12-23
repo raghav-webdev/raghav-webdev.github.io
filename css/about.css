@@ -73,15 +73,11 @@ h2 {
 }
 
 
- /* ===== HAMBURGER MENU ===== */
-    .navbar { position: sticky; top: 0; z-index: 1000; }
-
-   .navbar .hamburger {
-  display: none; /* keep your mobile @media query setting display: flex */
+ .navbar .hamburger {
+  display: none;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 5px;
   width: 40px;
   height: 40px;
   padding: 0;
@@ -93,9 +89,11 @@ h2 {
 }
 
 .navbar .hamburger span {
+  position: static !important; /* stops any leftover top/absolute rule from collapsing them */
   display: block;
   width: 24px;
   height: 2.5px;
+  margin: 2.5px 0; /* 2.5px top + 2.5px bottom = 5px gap between lines */
   background-color: currentColor;
   border-radius: 2px;
   flex-shrink: 0;
@@ -103,9 +101,8 @@ h2 {
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
-/* Animate into an X when open */
 .navbar .hamburger[aria-expanded="true"] span:nth-child(1) {
-  transform: translateY(7.5px) rotate(45deg); /* gap (5px) + height (2.5px) */
+  transform: translateY(7.5px) rotate(45deg);
 }
 
 .navbar .hamburger[aria-expanded="true"] span:nth-child(2) {
@@ -115,10 +112,12 @@ h2 {
 .navbar .hamburger[aria-expanded="true"] span:nth-child(3) {
   transform: translateY(-7.5px) rotate(-45deg);
 }
-    @media (max-width: 900px) {
-      .navbar .hamburger { display: block; }
-      .navbar .nav-right { margin-left: auto; }
 
+@media (max-width: 768px) {
+  .navbar .hamburger {
+    display: flex;
+  }
+}
       .navbar .nav-links {
         position: absolute;
         top: 100%;
