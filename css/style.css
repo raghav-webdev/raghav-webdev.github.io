@@ -1469,9 +1469,12 @@ body {
     padding: 90px 18px 28px;
   }
 
-  .text-1,
-  .text-2 {
+  .text-1{
     margin-top: 40px;
+    font-size: clamp(2rem, 9vw, 2.8rem);
+  }
+  .text-2 {
+    margin-top: 0;
     font-size: clamp(2rem, 9vw, 2.8rem);
   }
 
