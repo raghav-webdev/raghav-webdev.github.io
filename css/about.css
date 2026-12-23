@@ -79,11 +79,8 @@ h2 {
     .navbar .hamburger {
         display: none;
         background: none;
-        position: relative;
-        width: 40px;
-        height: 40px;
         border: 0;
-        padding: 0px;
+        padding: 8px;
         cursor: pointer;
         flex-direction: column;
         justify-content: center;
@@ -92,12 +89,12 @@ h2 {
         z-index: 1001;
     }
     .navbar .hamburger span {
-       display: block;
-        width: 24px;
-        height: 2.5px;
-        background: currentColor;
-        border-radius: 2px;
-        transition: transform 0.3s ease, opacity 0.3s ease;
+      display: block;
+      width: 24px;
+      height: 2.5px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
     }
     .navbar .hamburger span:nth-child(1) { top: 15px; }
     .navbar .hamburger span:nth-child(2) { top: 21px; }
