@@ -73,36 +73,42 @@ h2 {
 }
 
 
- .navbar .hamburger {
+/* HAMBURGER BUTTON */
+.navbar .hamburger {
   display: none;
+  width: 42px;
+  height: 42px;
+  padding: 0;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  background: none;
-  border: 0;
-  cursor: pointer;
+  gap: 6px;
+
+  background: transparent;
+  border: none;
   color: #171717;
+  cursor: pointer;
   z-index: 1001;
-}
-
-.navbar .hamburger span {
-  position: static !important; /* stops any leftover top/absolute rule from collapsing them */
-  display: block;
-  width: 24px;
-  height: 2.5px;
-  margin: 2.5px 0; /* 2.5px top + 2.5px bottom = 5px gap between lines */
-  background-color: currentColor;
-  border-radius: 2px;
   flex-shrink: 0;
-  transform-origin: center;
-  transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
+/* THREE LINES */
+.navbar .hamburger span {
+  display: block;
+  width: 23px;
+  height: 2px;
+  margin: 0;
+  flex: none;
+  background: currentColor;
+  border-radius: 10px;
+  transform-origin: center;
+  transition: transform 0.3s ease,
+              opacity 0.3s ease;
+}
+
+/* X ANIMATION */
 .navbar .hamburger[aria-expanded="true"] span:nth-child(1) {
-  transform: translateY(7.5px) rotate(45deg);
+  transform: translateY(8px) rotate(45deg);
 }
 
 .navbar .hamburger[aria-expanded="true"] span:nth-child(2) {
@@ -110,9 +116,10 @@ h2 {
 }
 
 .navbar .hamburger[aria-expanded="true"] span:nth-child(3) {
-  transform: translateY(-7.5px) rotate(-45deg);
+  transform: translateY(-8px) rotate(-45deg);
 }
 
+/* MOBILE */
 @media (max-width: 768px) {
   .navbar .hamburger {
     display: flex;
