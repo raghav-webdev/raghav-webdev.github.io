@@ -30,7 +30,8 @@ h2 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  min-height: 64px;
+  width: 100%;
+  min-height: 46px;
   padding: 10px 6%;
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   background-color: rgba(243, 241, 237, 0.92);
