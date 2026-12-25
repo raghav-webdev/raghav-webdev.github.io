@@ -87,37 +87,47 @@ header {}
 }
 
 
-    header .hamburger {
-       display: none;
-        background: none;
-        border: 0;
-        padding: 8px;
-        cursor: pointer;
-        flex-direction: column;
-        justify-content: center;
-        gap: 5px;
-        color: #171717;
-        z-index: 1001;
-    }
-    header .hamburger span {
-      display: block;
-      width: 24px;
-      height: 2.5px;
-      background: currentColor;
-      border-radius: 2px;
-      transition: transform 0.3s ease, opacity 0.3s ease;
-    }
-    header .hamburger span:nth-child(1) { top: 15px; }
-    header .hamburger span:nth-child(2) { top: 21px; }
-    header .hamburger span:nth-child(3) { top: 27px; }
+   header .hamburger {
+  display: none;
+  background: none;
+  border: 0;
+  padding: 8px;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  color: #171717;
+  z-index: 1001;
+}
 
-    header .hamburger[aria-expanded="true"] span:nth-child(1) { top: 21px; transform: rotate(45deg); }
-    header .hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-    header .hamburger[aria-expanded="true"] span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+header .hamburger span {
+  display: block;
+  width: 24px;
+  height: 2.5px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
 
-    @media (max-width: 900px) {
-      header .hamburger { display: block; }
-      header .nav-right { margin-left: auto; }
+/* Smooth "X" animation (gap 5px + height 2.5px = 7.5px offset) */
+header .hamburger[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+header .hamburger[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+header .hamburger[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+@media (max-width: 900px) {
+  /* Use flex here so gap and centering still work */
+  header .hamburger {
+    display: flex;
+  }
+  
+}
 
       header .nav-links {
         position: absolute;
