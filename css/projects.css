@@ -164,9 +164,12 @@ header .hamburger[aria-expanded="true"] span:nth-child(3) {
       header .nav-links a.active::after { display: none; }
     }
 
-    @media (max-width: 640px) {
-      header .live-clock-pill { display: none; }
-    }
+      @media (max-width: 640px) {
+        .navbar .live-clock-pill {
+            display: none;
+          }
+      }
+
 .live-clock-pill {
   display: inline-flex;
   align-items: center;
