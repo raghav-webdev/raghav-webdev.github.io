@@ -68,15 +68,6 @@ h2 {
   color: #c8a47e;
 }
 
-/* LINKS IN CENTER (desktop) */
-@media (min-width: 769px) {
-  .navbar .nav-links {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-  }
-}
 
 /* HAMBURGER BUTTON (hidden on desktop) */
 .navbar .hamburger {
