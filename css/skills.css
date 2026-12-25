@@ -112,6 +112,12 @@ body {
 }
 
 
+@media (max-width: 640px) {
+  .navbar .live-clock-pill {
+    display: none;
+  }
+}
+
 .live-clock-pill {
   display: inline-flex;
   align-items: center;
